@@ -56,8 +56,8 @@
     # lazygit     # Fork is the git UI
     # difftastic  # delta is the configured diff renderer
     git-absorb # auto-routes fixups into the right commit during rebase
+    jujutsu # `jj`: git-compatible VCS; skips git hooks, so run `just lint`
     # Not enabled, but worth a look one day:
-    # jujutsu   # `jj`: git-compatible VCS
     # gh-dash   # TUI dashboard of GitHub PRs and issues, reusing the gh auth
 
     # -------------------------------------------------------------------------
