@@ -103,7 +103,7 @@
     uv # fast Python package/venv manager
     prettier # formats JS/TS, JSON, CSS, Markdown and YAML
     openapi-generator-cli # generates clients and servers from an OpenAPI spec
-    dotnet-sdk # .NET
+    dotnetCorePackages.sdk_8_0-bin # .NET, prebuilt: the source build needs Swift, often uncached on darwin
 
     # -------------------------------------------------------------------------
     # Containers
