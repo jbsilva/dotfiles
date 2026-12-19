@@ -10,6 +10,7 @@
     ./cbz2scribecolor.nix
     ./fonts.nix
     ./homebrew.nix
+    ./homebrew-missing-apps.nix
     ./mas.nix
     ./nix.nix
     ./security.nix
