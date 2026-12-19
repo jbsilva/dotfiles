@@ -20,9 +20,16 @@ extend-exclude = [
   "linux/XCompose/",
   # Generated shell completions.
   ".zsh/completions/",
+  # sops ciphertext. The hook runs with --write-changes, and one "fixed" word
+  # inside an encrypted value or an age armor block makes the file undecryptable.
+  "secrets/*.yaml",
 ]
 
 [default]
+# age public keys in .sops.yaml. A post-quantum one is about 2,000 characters
+# of bech32, so it holds short runs such as "ehr", and a rewritten key is a
+# recipient that nobody can decrypt for.
+extend-ignore-re = ['\bage1[0-9a-z]+']
 
 [default.extend-words]
 # "Pn" is a valid identifier, not a misspelling of "PIN"/"Pan".

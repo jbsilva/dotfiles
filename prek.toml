@@ -45,7 +45,10 @@ hooks = [
 [[repos]]
 repo = "https://github.com/crate-ci/typos"
 rev = "v1.50.2"
-hooks = [{ id = "typos" }] # config in typos.toml
+# config in typos.toml. The exclude repeats the one there: the hook writes
+# fixes, so it must never reach sops ciphertext, even if `args` changes and
+# drops --force-exclude.
+hooks = [{ id = "typos", exclude = '''^secrets/.*\.yaml$''' }]
 
 [[repos]]
 repo = "https://github.com/rhysd/actionlint"

@@ -19,7 +19,11 @@
 
   // Every Neovim plugin is named as a quoted 'owner/repo', so match those
   // wholesale rather than collecting GitHub usernames one at a time.
-  "ignoreRegExpList": ["/'[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+'/g"],
+  // age public keys in .sops.yaml are long runs of bech32.
+  "ignoreRegExpList": [
+    "/'[A-Za-z0-9_.-]+\\/[A-Za-z0-9_.-]+'/g",
+    "/\\bage1[0-9a-z]+/g"
+  ],
 
   // Generated or vendored, same set the pre-commit hooks exclude.
   "ignorePaths": [
@@ -28,6 +32,7 @@
     "linux/XCompose/**",
     ".zsh/completions/**",
     "windows/**",
+    "secrets/*.yaml",
     "**/lazy-lock.json",
     "**/flake.lock"
   ]
