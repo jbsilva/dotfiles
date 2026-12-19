@@ -177,6 +177,7 @@
       "db-browser-for-sqlite" # SQLite GUI
       "docker/tap/sbx" # Docker Sandboxes
       "fork" # the git UI
+      "google-gemini" # Google's desktop AI assistant
       "visual-studio-code"
       # "cursor"
       # "gitbutler"
