@@ -53,7 +53,7 @@
       mru-spaces = false;
       persistent-apps = [
         "/Applications/Vivaldi.app"
-        "/Applications/Ghostty.app"
+        "/Applications/Rex.app"
         "/System/Applications/Mail.app"
       ];
     };

@@ -28,7 +28,7 @@
     options = {
       navigate = true; # n / N jump between files, as in less
       line-numbers = true;
-      hyperlinks = true; # file:line links Ghostty can open
+      hyperlinks = true; # file:line links Rex can open
       syntax-theme = "TwoDark"; # close to the nvim tokyonight-night palette
     };
   };

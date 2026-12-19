@@ -1161,8 +1161,9 @@ alias dcr='docker compose restart'
 ###############################################################################
 # Terminal images
 #
-# Ghostty replaced kitty, so `kitty +kitten icat` is gone. Ghostty speaks the
-# same graphics protocol, and timg/chafa render images over it.
+# Ghostty replaced kitty, so `kitty +kitten icat` is gone, and Rex then replaced
+# Ghostty. timg/chafa pick the best image protocol the terminal speaks and fall
+# back to character art.
 ###############################################################################
 if (( $+commands[timg] )); then
   alias icat='timg'

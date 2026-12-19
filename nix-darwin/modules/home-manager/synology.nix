@@ -63,9 +63,10 @@
     # -------------------------------------------------------------------------
     # Editing and terminal
     # -------------------------------------------------------------------------
-    # ncurses carries share/terminfo/g/ghostty as well, so one has to win the
+    # Ghostty was replaced by Rex, which sends xterm-256color. ncurses carries
+    # share/terminfo/g/ghostty as well, so this one needs lib.hiPrio to win the
     # collision. Only this one has x/xterm-ghostty, which is what Ghostty sends.
-    (lib.hiPrio ghostty.terminfo) # xterm-ghostty
+    # (lib.hiPrio ghostty.terminfo) # xterm-ghostty
     ncurses # tic and infocmp
     # Runs on its defaults here: xdg.nix is what links .config/nvim into the
     # repo, and this profile does not import it.

@@ -55,9 +55,10 @@ Entware's terminfo reaches the shell through `$TERMINFO_DIRS` in `.zshenv`, not 
 ncurses fixes its search path before `.zshrc` is read, so setting it at that point is already too
 late for the shell's own lookup. Without it zellij and nvim misrender over SSH.
 
-`.zshenv` names three directories: `~/.terminfo`, the Nix profile's, and Entware's. A machine with
-Nix gets `xterm-ghostty` from `ghostty.terminfo` and needs nothing in `~/.terminfo`. A machine
-without Nix needs the entry copied in by hand, which takes no root and no `tic`:
+`.zshenv` names three directories: `~/.terminfo`, the Nix profile's, and Entware's. Rex replaced
+Ghostty and sends `xterm-256color`, which every host has, so none of them needs a terminal entry of
+its own. With Ghostty, which sends `xterm-ghostty`, a machine without Nix needs the entry copied in
+by hand, which takes no root and no `tic`:
 
 ```sh
 ssh HOST mkdir -p .terminfo/x

@@ -12,8 +12,11 @@
 # Has to be here: ncurses caches the path at the first lookup, which zsh makes
 # while setting up the terminal, before .zshrc is read. A $TERM with no entry
 # costs the whole line editor, not just colours -- ZLE never starts, so there is
-# no backspace and no ^L. Ghostty over SSH is the usual way to hit it; dropping
-# the entry into ~/.terminfo on the far host then fixes it without root:
+# no backspace and no ^L. A terminal with its own $TERM over SSH is the usual way
+# to hit it. Ghostty, with xterm-ghostty, was that terminal until Rex replaced
+# it, and Rex sends xterm-256color, which every host has. For a terminal like
+# Ghostty, dropping the entry into ~/.terminfo on the far host fixes it without
+# root:
 #
 #   ssh HOST mkdir -p .terminfo/x
 #   scp /Applications/Ghostty.app/Contents/Resources/terminfo/78/xterm-ghostty \
@@ -28,8 +31,8 @@ if [[ ":${TERMINFO_DIRS}:" != *":$HOME/.terminfo:"* ]]; then
   _terminfo_dirs="$HOME/.terminfo"
 
   # A Nix profile carries its own database, and zsh does not look there by
-  # default. ghostty.terminfo puts xterm-ghostty here, so the machines with Nix
-  # need nothing in ~/.terminfo at all.
+  # default. A terminfo package in the profile puts its entries here, so the
+  # machines with Nix need nothing in ~/.terminfo at all.
   [[ -d $HOME/.nix-profile/share/terminfo ]] &&
     _terminfo_dirs="$_terminfo_dirs:$HOME/.nix-profile/share/terminfo"
 

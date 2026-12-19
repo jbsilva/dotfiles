@@ -196,7 +196,8 @@
       # -----------------------------------------------------------------------
       # Terminal
       # -----------------------------------------------------------------------
-      "ghostty" # GPU-accelerated, native UI
+      # "ghostty" # GPU-accelerated, native UI. Replaced by Rex
+      "rex-app" # terminal multiplexer with persistent sessions, as Rex.app
       # "warp"        # AI-assisted terminal; closed-source, subscription-based
 
       # -----------------------------------------------------------------------

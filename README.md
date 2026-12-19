@@ -19,7 +19,6 @@ ______________________________________________________________________
 ~/.config/nvim                    -> ~/dotfiles/.config/nvim
 ~/.config/Code/User/settings.json -> ~/dotfiles/.config/Code/User/settings.json
 ~/.config/gh/hosts.yml            -> ~/dotfiles/.config/gh/hosts.yml
-~/.config/ghostty/config          -> ~/dotfiles/.config/ghostty/config
 ...
 ~/.zsh                            -> ~/dotfiles/.zsh          (still a whole dir)
 ```

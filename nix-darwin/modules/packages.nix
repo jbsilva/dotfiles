@@ -43,7 +43,7 @@
     hexyl # hex viewer
     zsh-patina # shell syntax highlighter; CLI for themes and `check`
     vivid # generates LS_COLORS from a theme; .zshrc prefers it over dircolors
-    chafa # renders images in the terminal; backs the `icat` alias under Ghostty
+    chafa # renders images in the terminal; backs the `icat` alias
     oath-toolkit # provides oathtool, behind the otp/otp8/otp8hex aliases
 
     # -------------------------------------------------------------------------
@@ -189,10 +189,10 @@
     tree-sitter # nvim-treesitter's `main` branch needs it to build parsers
     zellij # terminal multiplexer
     # tmux        # zellij is the multiplexer
-    # wezterm     # Ghostty is the terminal
+    # wezterm     # Rex is the terminal
     # sesh        # session picker, only ever used via tmux
     glow # render markdown in the terminal
-    # ghostty-bin   # via Homebrew cask
+    # ghostty-bin   # Ghostty was replaced by Rex
 
     # -------------------------------------------------------------------------
     # macOS applications & integration
