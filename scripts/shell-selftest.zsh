@@ -31,7 +31,7 @@ else
 fi
 
 print -r -- "--- functions defined by .zshrc ---"
-for fn in extract bd addToPathStart addToPathEnd; do
+for fn in extract up addToPathStart addToPathEnd; do
   (( $+functions[$fn] )) && pass "$fn" || fail "$fn is not defined"
 done
 

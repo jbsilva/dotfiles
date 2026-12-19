@@ -527,8 +527,8 @@ function extract() {
 }
 alias x=extract
 
-# --- zsh-bd: jump back to a named parent directory, e.g. `bd src` -----------
-function bd() {
+# --- up: jump back to a named parent directory, e.g. `up src` ---------------
+function up() {
   if (( $# == 0 )); then
     cd ..
     return
@@ -537,7 +537,7 @@ function bd() {
   if [[ -d $target && $target != $PWD ]]; then
     cd "$target"
   else
-    print "bd: no parent directory named '$1'" >&2
+    print "up: no parent directory named '$1'" >&2
     return 1
   fi
 }
