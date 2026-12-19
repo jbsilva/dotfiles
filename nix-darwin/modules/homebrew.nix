@@ -228,6 +228,7 @@
       "proton-drive" # encrypted cloud storage
       "proton-mail" # mail and calendar client
       "proton-mail-bridge" # local IMAP/SMTP for desktop mail clients
+      "proton-pass" # password manager; its Safari extension is in mas.nix
       "protonvpn" # VPN client
       "tailscale-app" # WireGuard mesh VPN
       "wifiman" # Ubiquiti Wi-Fi scanner, speed test and Teleport VPN
