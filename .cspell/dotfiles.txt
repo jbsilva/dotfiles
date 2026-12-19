@@ -46,6 +46,7 @@ termguicolors
 textwidth
 undofile
 updatetime
+updatekeys
 virtualedit
 whichwrap
 winborder

@@ -6,6 +6,14 @@
 [extend]
 useDefault = true
 
+# The bundled age-secret-key rule matches only classic AGE-SECRET-KEY-1 keys.
+# The post-quantum identity that secrets/README.md requires looks different.
+[[rules]]
+id = "age-secret-key-pq"
+description = "age post-quantum identity (ML-KEM-768 + X25519)"
+regex = '''AGE-SECRET-KEY-PQ-1[QPZRY9X8GF2TVDW0S3JN54KHCE6MUA7L]{40,}'''
+keywords = ["age-secret-key-pq-1"]
+
 [allowlist]
 description = "Dotfiles-specific false positives"
 

@@ -5,19 +5,25 @@
 # already written: run `sops updatekeys secrets/secrets.yaml` after a change
 # here, or a new machine's key will not be able to read the old values.
 #
-# Fill in the age public key below before the first `sops` run. It comes from:
+# The age public key below comes from:
 #
 #   age-keygen -o ~/Library/Application\ Support/sops/age/keys.txt
 #
 # The public half is printed on stderr and is also the `# public key:` line at
-# the top of that file. It starts with `age1`. It is public: committing it is
-# the point, and it is what lets this machine be added as a recipient.
+# the top of that file. It is public: committing it is the point, and it is
+# what lets this machine be added as a recipient.
+#
+# Every key here starts with `age1pq1`, the post-quantum hybrid that age 1.4
+# and later make by default (age 1.3 needs `-pq`). This repository is public,
+# and any one recipient unlocks the whole file, so a single classic X25519 key
+# here would let a future quantum computer read every value. secrets/README.md
+# has the detail.
 #
 # A second machine gets its own key pair and its own line here, rather than a
 # copy of this one. Then `sops updatekeys` re-encrypts to both.
 
 keys:
-  - &macbook_m4 age1PUT_THE_PUBLIC_KEY_HERE
+  - &macbook_m4 age1pq1y379t5crvdl355yxls4j3990uz5t0s62n5pd27p0qdhdzjwphj9tu20uy55ly2x3sse42wq02l3ndg6yj6xtq4886550fgslfj9szu59pssxpxvhwqdx7fau5n55rdxmptcnq80l33svkgr6zy66n8er8peaxx5tdfasf6sjm86yd4qyjcxl93tsqemhl2pfzysg6l62q9la3phydvp5cappxxt9uyzfq89rkz9wqus3ly2cyxrfazkxeetlycfuhsmyxfdflrg5fuqzgpc70ta39s66mmpx7ncmr9zeeyfn8xg78xjsq4skjv69vwh8ka9yqhzrup835kqt65z55685yh9chq4hnry6e5qfvkceqxgud7pycfpuxerahf2tst9t3k2g52v6ddv7hpsgjdmms9dvj35gwr6n2ecm0ggrzgzqr5c48gkfttg0eystkjhxpgm5rjj2k4q929g7qnflrnqwaz6t0ecztn9cqzm3585mc9s7x8pm3fyc26qcc7xljewyg6zc57tmak7ygcwjyqffwx4ryu7mmpq05jjcvw3u5qqakxuuaqpenjvlr5jx3n2hyc4qx7eljzqet9z66mt5ywr8kjzt5sm0hs0kn7x856gspwlzvv59s5hzgfa52we3w3ehr802xa8yxh9gg9lx9sjq3zsr6dpx9nmxzqej7dt0yrr7agsmarwpnwwf9ps4vus0h66kvwugqjf2fqlv8xz623gpyu7x6r9vxruh56j0gjrp66ac7evx5ln379l34dw033z5efzekg2546ajj5cv59mzzl2gnytzma5hy0d8n72qtcs2r9xt58p7dpnazctp47dx8p848duk9xqf4mzdsdsszwfkzjzfgjcckyytssfguz2f3zzvgnmh2hgpkm844c2p9j72aayh2atas9kx9v9mkese6xu8ns7jqvr62n9842lafxjfe0ppd2dxyw9ussrtl9erru4wc045m3f8szcqr9pnufmdkqkq0pf6nde423lk0zevxt9r2kujs86jg64z9yahevv4fsmvt7zkjzrp0lgns8v2dp4ygnzwk4uhu5q432sck92f805laguekktry7dt6ygts5lk9vc2tdlw555lc7z22la5q0h78t5vwsetqgm04pvpgwlhsmr4z2x6n3ssq42fvzrtehcvyp4czveh6yrmeuz8wt5ka05hgvu82flqquw0hg4lherhmtzk0w8j38yxsf4rt75z9yaq0swrtwy8gg2dgkp285mlsujq9p5fd7lfcr2c4q9m0c4j0ggfrt3xr3z0v2vvy495ek382zm80rmv0hsawesdyp9jz4pd8dych0y2x99v3frrqye99s4h6gg4hwqh8eqtvxmzu7nhzw2l8kux9hg6kwehymzl3082vgq38e38arh63ya3ykxlz0yvhxwp3yj6hpgyhzv0y362cyl70c624yyqqxxs9j5y0rdhkyqwvda2yp5ndga4v2mdqn7kcjtgdzume7js564sgtess4w6y20cksfv0amgu558wdegzxmpwva39suutcw2rr5rvety53xww57r6z6hrpnu7x7255hfk76733aunugqkeegruzrwhz7km0sucyxrvq248zzx0ynhlplzpww6sh8kutdkwjjqqtnqez7wx2h423v6jk26zvfp6j9x4eyxqrkf39v49gd0a5gnz8ks4lscpq37zpvxd9l6spmjxhutxfyxfysnw70qk2sjc62l6wmfgly0s6a0vy0z2zrtkaxfm494mn42m4u7g4m9x2wr5ju455t9kjvv68f25xuvqp38r7pjwsf2dkrxenpevrlsrshajh4algs5hdhfw6ear6cu27lq9734m9gswzzuqzkr4vv36c6hr479lutn8yhpg4lg2zcwuym0m5603z33lpfp9azquzyt5k62sw9m5jf
 
 creation_rules:
   # Only the values are encrypted, never the keys. `encrypted_regex` is the

@@ -23,8 +23,13 @@ Run these once, on the MacBook. Nothing works until the key exists.
    sops-nix reads the key from this path. When `$XDG_CONFIG_HOME` is set, the `sops` command looks
    for the key there instead. So `.zshrc` sets `SOPS_AGE_KEY_FILE` to this path.
 
-2. Copy the `age1...` public key it prints into `keys:` in `.sops.yaml`, replacing
-   `age1PUT_THE_PUBLIC_KEY_HERE`.
+   The key must be post-quantum: the public key starts with `age1pq1` and the private key with
+   `AGE-SECRET-KEY-PQ-`. age 1.4 and later make this kind by default. age 1.3 makes it only with
+   `age-keygen -pq`, and without the flag it makes a classic X25519 key with no warning. Older
+   versions cannot make one. See "One classic key is enough to break the file" below.
+
+2. Put the `age1pq1...` public key it prints in `keys:` in `.sops.yaml`. It is about 2,000
+   characters long.
 
 3. Back the private key up somewhere that is not this repository, and is not the same disk. It is
    the only thing that can read any of this.
@@ -89,12 +94,31 @@ cp ~/.ssh/config ~/.ssh/config.pre-sops
 
 Each machine gets its own key pair, never a copy of this one.
 
-1. `age-keygen` on that machine, as in step 1 above.
+1. `age-keygen` on that machine, as in step 1 above. Make sure that the public key starts with
+   `age1pq1` before you add it.
 2. Add its public key to `keys:` and to the `key_groups` list in `.sops.yaml`.
 3. `sops updatekeys secrets/secrets.yaml`, which re-encrypts to every recipient listed. Without this
    step the new machine cannot read the existing values.
 
 ## Traps
+
+**One classic key is enough to break the file.** This repository is public, so anyone can store
+`secrets.yaml` today and attack it later. sops encrypts the values with AES-256, which a quantum
+computer does not break. It then encrypts that AES key once for each recipient in `.sops.yaml`. A
+quantum computer can break a classic X25519 recipient. It cannot break a post-quantum one, which
+combines ML-KEM-768 with X25519. Any one recipient unlocks every value, so every key in `keys:` must
+start with `age1pq1`.
+
+**A new key does not protect old commits.** Git keeps every earlier version of `secrets.yaml`, each
+encrypted to the keys of its time. If an old version of a secret is public, change that secret.
+
+**Removing a key takes two commands, in this order.** After you delete a key from `.sops.yaml`, run
+`sops updatekeys secrets/secrets.yaml` and then `sops rotate -i secrets/secrets.yaml`. `rotate`
+makes a new AES key but sends it to the recipients already in `secrets.yaml`, not to the ones in
+`.sops.yaml`. If you run it first, the removed key can read the new AES key too.
+
+**gitleaks does not know post-quantum private keys.** Its built-in age rule matches only
+`AGE-SECRET-KEY-1`. `.gitleaks.toml` adds a rule for `AGE-SECRET-KEY-PQ-1`.
 
 **Editing `.sops.yaml` does not re-encrypt anything.** It only decides what a *future* encryption
 does. Run `sops updatekeys` after every change to `keys:`.
