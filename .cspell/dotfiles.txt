@@ -258,6 +258,7 @@ macshot
 shottr
 sshmount
 textsniper
+vimlike
 
 # FUSE filesystems and their API
 getattr
