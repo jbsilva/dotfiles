@@ -102,6 +102,7 @@
     tealdeer # `tldr` client: practical examples instead of full man pages
     uv # fast Python package/venv manager
     prettier # formats JS/TS, JSON, CSS, Markdown and YAML
+    tailwindcss_4 # standalone Tailwind CSS v4 CLI (`tailwindcss`; unversioned `tailwindcss` is v3)
     openapi-generator-cli # generates clients and servers from an OpenAPI spec
     dotnetCorePackages.sdk_8_0-bin # .NET, prebuilt: the source build needs Swift, often uncached on darwin
 
