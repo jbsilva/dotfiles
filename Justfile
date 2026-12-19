@@ -71,8 +71,10 @@ generations:
 # them. Homebrew upgrades them by default, so the variable below opts out, and
 # --greedy stays off. For rex-app it matters more: the cask's uninstall step
 # removes the Rex Server launchd agent, which ends every Rex shell, including
-# the one running this recipe. Pass --greedy by hand for a cask that is
-# genuinely stuck, from a terminal other than the app being upgraded.
+# the one running this recipe. For a cask that is genuinely stuck, name it:
+# `just brew-upgrade discord` upgrades it despite the variable. Run that from a
+# terminal other than the app being upgraded. Do not pass --greedy, because it
+# also replaces bettertouchtool, which then loses its macOS permissions.
 #
 # --yes skips the "Do you want to proceed with the upgrade?" prompt, so `just up`
 # runs to the end unattended. `just brew-upgrade --dry-run` lists the upgrades

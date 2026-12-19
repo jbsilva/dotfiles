@@ -27,6 +27,17 @@
     mutableTaps = false;
   };
 
+  # Every `brew` run reads /etc/homebrew/brew.env, whatever the shell, so a
+  # plain `brew upgrade` skips casks with `auto_updates true`: they update
+  # themselves. Replacing BetterTouchTool's bundle makes macOS drop its System &
+  # App Protection Override permission, and its event tap can then freeze all
+  # input. The file wins over the caller's environment. A cask named on the
+  # command line, --greedy and --greedy-auto-updates still upgrade, and
+  # `brew outdated --greedy-auto-updates` lists the skipped casks.
+  environment.etc."homebrew/brew.env".text = ''
+    HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1
+  '';
+
   # Homebrew 6's HOMEBREW_REQUIRE_TAP_TRUST refuses entries from untrusted
   # third-party taps. nix-darwin emits `trusted: true` on every brew and cask it
   # generates, which covers the fully-qualified ones below, so nothing needs to
@@ -240,7 +251,7 @@
       # -----------------------------------------------------------------------
       "nikitabobko/tap/aerospace" # tiling window manager
       "betterdisplay" # display and resolution control
-      "bettertouchtool" # input device customisation and automation
+      "bettertouchtool" # input device customisation and automation. Not on the App Store. It updates itself, so never upgrade or reinstall it with brew (see brew.env above)
       "keyboard-maestro" # macro automation
       # "maccy" # clipboard history
       "notunes" # stops Music hijacking the Play key
