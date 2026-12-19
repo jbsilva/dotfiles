@@ -200,7 +200,7 @@
     mas # Mac App Store CLI
     loopwm # window snapping (Loop)
     # raycast # via Homebrew cask: this binary traps at launch
-    shottr # screenshots with scrolling capture, OCR and annotation
+    # shottr # macshot, a Homebrew cask, takes the screenshots
     swiftdefaultapps # backs the default-apps activation script
     iina # video player
     # notion-app # notes and docs

@@ -250,6 +250,7 @@
       # -----------------------------------------------------------------------
       "daisydisk" # disk space visualiser
       "macpacker" # archive manager, opens and extracts zip, rar, 7z and more
+      "macshot" # screenshots and screen recording
       "textsniper" # OCR: copies the text in any part of the screen
       "frankea/whisky/whisky" # Wine wrapper for Windows apps (maintained fork)
 
