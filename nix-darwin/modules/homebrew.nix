@@ -171,6 +171,7 @@
       # Development
       # -----------------------------------------------------------------------
       "antigravity" # Google's agent orchestration platform
+      "antigravity-cli" # terminal interface for Antigravity agents, as `agy`
       "claude" # Anthropic's desktop app
       "claude-code@latest" # terminal coding agent
       "codeql" # semantic code analysis
