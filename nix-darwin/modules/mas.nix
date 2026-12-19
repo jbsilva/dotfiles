@@ -10,7 +10,7 @@
   # nix-darwin has no top-level option for this, so it sits under `homebrew`,
   # which writes the `mas` lines into the generated Brewfile.
   homebrew.masApps = {
-    Amphetamine = 937984704; # keep the Mac awake, on rules and triggers
+    # Amphetamine = 937984704; # keep the Mac awake, on rules and triggers
     # Bitwarden = 1352778147; # password manager, desktop app plus the Safari extension
     "Blackmagic Disk Speed Test" = 425264550; # read and write speed of a disk
     "Proton Pass for Safari" = 6502835663; # Safari extension; the desktop app is a cask
