@@ -33,7 +33,7 @@
 
   home.username = "julio";
   home.homeDirectory = "/home/julio";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # Same reasoning as xdg.nix on macOS: link out of the repo rather than into
   # the store, so editing a config takes effect without a rebuild, and link

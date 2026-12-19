@@ -28,7 +28,7 @@
 
   home.username = "julio";
   home.homeDirectory = "/var/services/homes/julio";
-  home.stateVersion = "26.05";
+  home.stateVersion = "26.11";
 
   # zshrc_synology puts the Nix profile ahead of Entware and SynoCommunity, and
   # behind ~/bin, so anything here outranks a packaged copy of the same name.
