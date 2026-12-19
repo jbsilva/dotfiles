@@ -211,6 +211,7 @@
       "discord" # voice and text chat
       "telegram" # messaging
       "thunderbird" # email client
+      "whatsapp" # messaging
       "zulip" # threaded team chat
 
       # -----------------------------------------------------------------------
