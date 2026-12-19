@@ -136,12 +136,12 @@
       done
 
       ###################################################################
-      # Browser (Vivaldi)
+      # Browser (Safari)
       ###################################################################
-      swda_uti "Vivaldi" public.svg-image
-      swda_uti "Vivaldi" com.microsoft.internet-shortcut
-      swda_try "Vivaldi <- http" setHandler --app "Vivaldi" --URL http
-      swda_try "Vivaldi <- internet" setHandler --app "Vivaldi" --internet
+      swda_uti "Safari" public.svg-image
+      swda_uti "Safari" com.microsoft.internet-shortcut
+      swda_try "Safari <- http" setHandler --app "Safari" --URL http
+      swda_try "Safari <- internet" setHandler --app "Safari" --internet
 
       ###################################################################
       # Text and code (VS Code)
