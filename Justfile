@@ -65,17 +65,20 @@ generations:
 # it stops on `.../homebrew-core/.git: Permission denied`. What a tap offers
 # moves with its flake input, which is `just update` followed by `just switch`.
 #
-# No `--greedy` either. It reaches the casks that carry `auto_updates true`,
-# which are the apps that already update themselves, so it re-downloads whole
-# bundles nobody asked it to: adobe-creative-cloud, microsoft-office and
-# visual-studio-code among them. `brew upgrade` covers formulae and casks
-# alike; pass --greedy by hand for a cask that is genuinely stuck.
+# Casks that carry `auto_updates true` are left alone. They are the apps that
+# already update themselves, so upgrading them re-downloads whole bundles nobody
+# asked for: adobe-creative-cloud, microsoft-office and visual-studio-code among
+# them. Homebrew upgrades them by default, so the variable below opts out, and
+# --greedy stays off. For rex-app it matters more: the cask's uninstall step
+# removes the Rex Server launchd agent, which ends every Rex shell, including
+# the one running this recipe. Pass --greedy by hand for a cask that is
+# genuinely stuck, from a terminal other than the app being upgraded.
 #
 # --yes skips the "Do you want to proceed with the upgrade?" prompt, so `just up`
 # runs to the end unattended. `just brew-upgrade --dry-run` lists the upgrades
 # without doing them.
 brew-upgrade *ARGS:
-    brew upgrade --yes {{ ARGS }}
+    HOMEBREW_NO_UPGRADE_AUTO_UPDATES_CASKS=1 brew upgrade --yes {{ ARGS }}
 
 # Collect garbage older than 14 days and optimise the store
 gc:
