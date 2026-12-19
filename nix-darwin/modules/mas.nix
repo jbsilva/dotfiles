@@ -16,6 +16,7 @@
     "Proton Pass for Safari" = 6502835663; # Safari extension; the desktop app is a cask
     "ShutterCount Pro" = 1441290690; # read the shutter count off a Canon body
     SSHMount = 6802602881; # SFTP servers as Finder volumes, through File Provider
+    wBlock = 6746388723; # Safari ad blocker on content blocking rules
     WireGuard = 1451685025; # the official client; wireguard-tools is the CLI
   };
 }
