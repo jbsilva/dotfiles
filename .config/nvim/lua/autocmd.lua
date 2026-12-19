@@ -10,9 +10,13 @@ autocmd('TextYankPost', {
   group = yank_group,
   pattern = '*',
   callback = function()
-    -- vim.highlight was renamed to vim.hl in Neovim 0.11.
+    -- Neovim before 0.11 names the module vim.highlight, and before 0.13
+    -- names the function on_yank. The fallbacks serve the other machines,
+    -- whose nvim can be older.
     local hl = vim.hl or vim.highlight
-    hl.on_yank({
+    ---@diagnostic disable-next-line: deprecated
+    local highlight_op = hl.hl_op or hl.on_yank
+    highlight_op({
       higroup = 'IncSearch',
       timeout = 200,
     })
