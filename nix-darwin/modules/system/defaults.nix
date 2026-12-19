@@ -52,7 +52,8 @@
       autohide = true;
       mru-spaces = false;
       persistent-apps = [
-        "/Applications/Vivaldi.app"
+        "/System/Cryptexes/App/System/Applications/Safari.app" # the /Applications one is a symlink
+        # "/Applications/Vivaldi.app"
         "/Applications/Rex.app"
         "/System/Applications/Mail.app"
       ];

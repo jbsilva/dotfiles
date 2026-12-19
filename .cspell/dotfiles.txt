@@ -252,8 +252,9 @@ synovpnclient
 vermagic
 wireguard
 
-# Mac apps and their makers
+# macOS, Mac apps and their makers
 blackmagic
+cryptexes
 macshot
 shottr
 sshmount
