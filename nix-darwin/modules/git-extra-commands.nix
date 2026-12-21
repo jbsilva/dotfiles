@@ -45,10 +45,19 @@ let
       platforms = pkgs.lib.platforms.unix;
     };
   };
+
+  # `git delete-local-rebased`: git-delete-local-merged for branches that the
+  # remote merged with "rebase and merge". The script and its notes are in
+  # git/. writeShellApplication runs shellcheck on it at build time.
+  gitDeleteLocalRebased = pkgs.writeShellApplication {
+    name = "git-delete-local-rebased";
+    text = builtins.readFile ../../git/git-delete-local-rebased;
+  };
 in
 {
   environment.systemPackages = [
     gitExtraCommands
+    gitDeleteLocalRebased
 
     # tj/git-extras: a separate, maintained collection.
     # `git delete-merged-branches`, `git summary`, `git effort`, `git undo`.

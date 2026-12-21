@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+#
+# git delete-local-rebased [-n] [<target>]
+#
+# Deletes each local branch whose commits are all in <target>. It matches the
+# commits by patch-id (git cherry), not by hash, so it also finds a branch that
+# the remote merged with "rebase and merge". The rebase gives every commit a new
+# hash, and `git branch --merged` (git-delete-local-merged) misses those
+# branches. A branch merged without a rebase has no commits left to match, so
+# this command deletes it as well.
+#
+# <target> is origin/HEAD by default, the remote's default branch as of the
+# last fetch, so fetch first. -n lists the branches and deletes nothing.
+#
+# git does not see these branches as merged, so they go with `git branch -D`.
+# Its "Deleted branch" line gives the old tip: `git branch <name> <hash>` puts
+# a branch back.
+
+set -euo pipefail
+
+usage="usage: git delete-local-rebased [-n] [<target>]"
+
+dry_run=false
+if [[ ${1:-} == -n ]]; then
+  dry_run=true
+  shift
+fi
+if (($# > 1)); then
+  echo "$usage" >&2
+  exit 2
+fi
+
+if (($# == 1)); then
+  target=$1
+elif ! target=$(git symbolic-ref --quiet refs/remotes/origin/HEAD); then
+  echo "origin/HEAD is not set. Run 'git remote set-head origin --auto', or name the target." >&2
+  exit 1
+fi
+
+# A leading dash would reach rev-parse as an option such as --remotes.
+if [[ $target == -* ]]; then
+  echo "$usage" >&2
+  exit 2
+fi
+# The target must be a branch, local or remote-tracking, because its name tells
+# which local branch is the trunk. A hash, a tag, a range or a detached
+# HEAD would leave the trunk unprotected. rev-parse prints a range and then fails, so a failure
+# empties the result.
+target_ref=$(git rev-parse --verify --symbolic-full-name "$target" 2>/dev/null) || target_ref=
+if [[ $target_ref != refs/heads/* && $target_ref != refs/remotes/* ]]; then
+  echo "Not a branch: $target" >&2
+  exit 1
+fi
+target_oid=$(git rev-parse --verify "$target_ref^{commit}")
+
+# The trunk stays. Once it falls behind origin it has no commits of its own,
+# and the tests below alone would delete it. For origin/master the trunk is the
+# local master. The default branch of origin stays too, whatever the target.
+if [[ $target_ref == refs/heads/* ]]; then
+  trunk=${target_ref#refs/heads/}
+else
+  trunk=${target_ref#refs/remotes/*/}
+fi
+# The full name, because --short gives remotes/origin/main when a local branch
+# is called origin/main.
+default=$(git symbolic-ref --quiet refs/remotes/origin/HEAD) || true
+default=${default#refs/remotes/origin/}
+
+status=0
+# A branch checked out in any worktree, the current one included, has a
+# worktree path, and `git branch -D` refuses it.
+while IFS=$'\t' read -r branch worktree; do
+  if [[ $branch == "$trunk" || $branch == "$default" || -n $worktree ]]; then
+    continue
+  fi
+  # git cherry skips merge commits, so a merge that holds work of its own,
+  # such as a conflict resolution, would go unseen. Such a branch stays.
+  if [[ -n $(git rev-list --merges "$target_oid..refs/heads/$branch") ]]; then
+    continue
+  fi
+  # A "+" line is a commit with no equivalent in the target. The output is
+  # captured whole, because `| grep -q` can end git cherry with SIGPIPE, and
+  # pipefail then turns a found "+" into a failed test.
+  cherry=$(git cherry "$target_oid" "refs/heads/$branch")
+  if [[ $'\n'$cherry == *$'\n+'* ]]; then
+    continue
+  fi
+  if $dry_run; then
+    echo "Would delete $branch ($(git rev-parse --short "refs/heads/$branch"))"
+  else
+    # A branch in the middle of a rebase or bisect has no worktree path, but
+    # git refuses to delete it. That one failure does not stop the others.
+    git branch -D -- "$branch" || status=1
+  fi
+done < <(git for-each-ref --format='%(refname:lstrip=2)%09%(worktreepath)' refs/heads)
+
+exit "$status"
