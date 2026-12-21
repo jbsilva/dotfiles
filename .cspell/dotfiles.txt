@@ -255,6 +255,7 @@ wireguard
 # macOS, Mac apps and their makers
 blackmagic
 cryptexes
+karakeep
 macshot
 shottr
 sshmount

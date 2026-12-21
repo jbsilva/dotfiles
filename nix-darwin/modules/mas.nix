@@ -13,6 +13,7 @@
     # Amphetamine = 937984704; # keep the Mac awake, on rules and triggers
     # Bitwarden = 1352778147; # password manager, desktop app plus the Safari extension
     "Blackmagic Disk Speed Test" = 425264550; # read and write speed of a disk
+    "Karakeep App" = 6479258022; # client for the Karakeep bookmark server; the App Store lists no separate Safari extension
     "Proton Pass for Safari" = 6502835663; # Safari extension; the desktop app is a cask
     "ShutterCount Pro" = 1441290690; # read the shutter count off a Canon body
     SSHMount = 6802602881; # SFTP servers as Finder volumes, through File Provider
