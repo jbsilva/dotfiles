@@ -1,5 +1,6 @@
 [include]
-	path = ~/.gitconfig-global
+	path = ~/dotfiles/.gitconfig-global
 [credential]
+	# The desktop keyring. No `store` helper as a fallback: it writes the token to
+	# disk in plain text.
 	helper = /usr/lib/git-core/git-credential-libsecret
-	helper = store --file ~/.gitcreds

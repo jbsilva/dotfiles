@@ -158,12 +158,10 @@
         "julio@nas" = mkHome ./home/nas.nix;
         "julio@bkp" = mkHome ./home/bkp.nix;
 
-        # Arch on the desktop and Ubuntu under WSL on the work machine. Both
-        # take the same module: they are ordinary x86_64 Linux with Nix
-        # installed, and .zshrc already tells them apart at runtime through
-        # $DOTFILES_PLATFORM. Split them when they need to differ.
+        # Arch on the desktop, and Ubuntu under WSL on the work machine. Both are
+        # ordinary x86_64 Linux with Nix installed; wsl.nix imports linux.nix.
         "julio@arch" = mkHome ./home/linux.nix;
-        "julio@wsl" = mkHome ./home/linux.nix;
+        "julio@wsl" = mkHome ./home/wsl.nix;
       };
     };
 }

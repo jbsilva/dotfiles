@@ -1,6 +1,5 @@
 {
   dotfiles,
-  config,
   lib,
   pkgs,
   ...
@@ -39,13 +38,6 @@
     # On iniContent, not settings: home-manager copies settings into iniContent
     # at normal priority, which drops the mkForce and conflicts with delta.
     iniContent.pager = lib.genAttrs [ "diff" "log" "show" ] (_: lib.mkForce "hunk pager");
-    signing = {
-      key = "D1C6B63BEAE5330F";
-      signByDefault = true;
-      # Do NOT set format = "openpgp" here. It's git's default, but setting it
-      # causes home-manager to emit [gpg "openpgp"] program = <package>/bin/gpg,
-      # which overrides our gpg.program below with the dummy nix package path.
-    };
 
     #########################################################################
     # Global ignores.
@@ -84,111 +76,35 @@
       "*.key"
     ];
 
+    #########################################################################
+    # Only what depends on the platform or on a package from home-manager. The
+    # rest is in git/config, which a machine without Nix reads too.
+    #
+    # Do NOT set signing.format = "openpgp" here. It is git's default, but with
+    # it home-manager emits [gpg "openpgp"] program = <package>/bin/gpg, which
+    # overrides gpg.program below with the dummy package from gnupg.nix.
+    #########################################################################
     settings = {
-      user = {
-        name = "Julio Batista Silva";
-        email = "julio@juliobs.com";
-      };
-
-      core = {
-        editor = "nvim";
-        autocrlf = false;
-        safecrlf = "warn";
-      };
-
-      pull.rebase = true;
-      init.defaultBranch = "main";
-
-      push = {
-        autoSetupRemote = true;
-        default = "simple";
-        followTags = true;
-      };
-
-      fetch = {
-        prune = true;
-        pruneTags = true;
-        all = true;
-      };
-
-      column.ui = "auto";
-      branch.sort = "-committerdate";
-
-      tag = {
-        sort = "version:refname";
-        gpgSign = true;
-      };
-
-      merge = {
-        conflictstyle = "zdiff3";
-        # nvim rather than meld: nvim is already core.editor, so it is present
-        # on every machine here without a cask to keep installed.
-        tool = "nvimdiff";
-      };
-
-      diff = {
-        algorithm = "histogram";
-        colorMoved = "plain";
-        mnemonicPrefix = true;
-        renames = true;
-        tool = "hunk";
-      };
-
+      diff.tool = "hunk";
       difftool = {
         prompt = false;
         hunk.cmd = ''hunk difftool "$LOCAL" "$REMOTE" "$MERGED"'';
       };
 
-      rerere = {
-        enabled = true;
-        autoupdate = true;
-      };
-
-      rebase = {
-        autoSquash = true;
-        autoStash = true;
-        updateRefs = true;
-      };
-
-      help.autocorrect = "prompt";
-      commit.verbose = true;
-
       # The Synology has no secret service, so no keyring helper exists to point
       # at there. `cache` keeps the token in a daemon's memory for an hour
-      # instead of writing it to disk, which is what `store` would do.
-      credential.helper =
-        if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "cache --timeout 3600";
+      # instead of writing it to disk, which is what `store` would do. wsl.nix
+      # sets its own helper.
+      credential.helper = lib.mkDefault (
+        if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "cache --timeout 3600"
+      );
       gpg.program = if pkgs.stdenv.hostPlatform.isDarwin then "/opt/homebrew/bin/gpg" else "gpg";
     };
 
-    #########################################################################
-    # Includes.
-    #
-    # git/aliases holds the alias list for every machine, this one included.
-    # Keep aliases there rather than in a `settings.alias` block here: a set
-    # defined here reaches only the machines home-manager configures, and the
-    # same names then have to be maintained a second time in .gitconfig-global
-    # for the ones it does not. `ignores` above is shared for the same reason.
-    #
-    # An include of a live path rather than `builtins.readFile` into
-    # `settings.alias`. readFile would work and would even be purer, but it
-    # bakes the list into a store path, so adding an alias would need a
-    # `just switch` before it answered. This way editing git/aliases takes
-    # effect at the next `git` invocation, on every machine alike.
-    #
-    # One plain list, not two definitions: git applies includes in the order it
-    # reads them, and a list literal keeps that order. `lib.mkAfter` would order
-    # this definition against other definitions of the same option, which is a
-    # different question and not the one that matters here. The Hoppe entry goes
-    # last so a repository under ~/Dev/Hoppe can override anything above it.
-    #########################################################################
-    includes = [
-      { path = "${dotfiles}/git/aliases"; }
-      {
-        # Equivalent to: [includeIf "gitdir:~/Dev/Hoppe/**"]
-        condition = "gitdir:${config.home.homeDirectory}/Dev/Hoppe/**";
-        path = "${config.home.homeDirectory}/Dev/Hoppe/.gitconfig";
-      }
-    ];
+    # The live file rather than `builtins.readFile` into `settings`: an edit to
+    # git/config or git/aliases takes effect at the next `git` call, with no
+    # `just switch`. home-manager writes includes last, so git/config wins over
+    # `settings`.
+    includes = [ { path = "${dotfiles}/git/config"; } ];
   };
 }

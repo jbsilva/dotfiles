@@ -36,9 +36,11 @@ Stage paths explicitly, never `git add -A`, and ask before reverting something y
 "stray" pin bump is more likely to be an intended update than an accident. `nix flake lock` only
 *adds* missing inputs, so a lock diff touching inputs you did not add was already there.
 
-**Git aliases live in `git/aliases`, not in `git.nix` and not in `.gitconfig-global`.** Both of
-those `include` it. Add an alias in that one file: a copy kept in either includer reaches only some
-machines, and nothing reports the difference.
+**Git settings live in `git/config` and aliases in `git/aliases`, not in `git.nix` and not in
+`.gitconfig-global`.** Both of those `include` `git/config`, which includes the aliases. Add a line
+there: a copy kept in either includer reaches only some machines, and nothing reports the
+difference. Only what a platform needs for itself, such as the credential helper, stays in the
+includers.
 
 **Never write a decrypted secret into the working tree.** `secrets/secrets.yaml` is sops-encrypted
 and this repository is public. `sops secrets/secrets.yaml` edits it in place without ever producing

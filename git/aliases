@@ -1,18 +1,8 @@
 # Git aliases, shared by every machine.
 #
-# This is a git config fragment, not a standalone config. Two files include it:
-#
-#   .gitconfig-global                                  Arch, WSL, Windows
-#   nix/home/programs/git.nix   macOS and the Synology
-#
-# One file, so that every machine answers to the same aliases. Add an alias here
-# and nowhere else: a copy kept in either of the two includers is a copy that
-# only some machines read, and the difference is silent until the day one of
-# them is missing an alias the other has. .gitignore-global is shared the same
-# way, for the same reason.
-#
-# Anything that is not an alias stays in the two including files: they set
-# user.email, the credential helper and gpg.program differently per platform.
+# This is a git config fragment, included by git/config next to it, which reaches
+# every machine: through home-manager's git.nix, or through .gitconfig-global on
+# a machine without Nix. Add an alias here and nowhere else.
 #
 # `git aliases` lists what is here, at a prompt, on any of them.
 

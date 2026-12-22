@@ -1,4 +1,4 @@
 [include]
-	path = ~/.gitconfig-global
+	path = ~/dotfiles/.gitconfig-global
 [credential]
 	helper = manager
