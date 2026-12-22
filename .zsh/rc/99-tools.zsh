@@ -19,31 +19,11 @@ fi
 
 
 ###############################################################################
-#                       Toolchain versions: mise, else nvm
+#                                   nvm
 #
-# mise (https://mise.jdx.dev) manages node, python and go versions from a
-# single .tool-versions/mise.toml, activated per directory. nvm loads only when
-# mise is absent: running both leaves two tools fighting over the node on $PATH.
-#
-#   mise use --global node@lts      # then ~/.config/nvm can go
-#
-# Commented out while `mise ls` is empty: node comes from nodejs_24 in
-# darwin-packages.nix, so activating mise buys nothing and costs 20 ms of every
-# interactive shell. Uncomment it once mise has a toolchain to manage, and route
-# it through `_cached_init` in the Completions section at the same time.
-#
-# The cache halves that cost and cannot remove it, because defining the chpwd
-# hook is most of it. Measured against a bare `zsh -f -c exit` of 4.2 ms:
-#
-#   eval "$(mise activate zsh)"   20.1 ms   fork ~9 ms, hook definition ~11 ms
-#   source of a cached file       11.5 ms
+# For a machine without Nix. The MacBook takes node from nodejs_24 in
+# darwin-packages.nix and has no ~/.config/nvm, so it skips this.
 ###############################################################################
-# if (( $+commands[mise] )); then
-#   eval "$(mise activate zsh)"
-# fi
-
-# nvm is the fallback, and runs only while mise is off. Two of them on at once
-# leaves both fighting over the node on $PATH.
 if [[ -d "$HOME/.config/nvm" ]]; then
   export NVM_DIR="$HOME/.config/nvm"
   [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm

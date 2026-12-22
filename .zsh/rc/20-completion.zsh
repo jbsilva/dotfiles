@@ -90,8 +90,7 @@ unset _zcompcache
 # and the same freshness test.
 #
 # Used by starship, zoxide and atuin further down, where each is initialised in
-# the order its keybindings need. Measured over a bare `zsh -f -c exit` of
-# 4.2 ms, for those three plus mise: 46.8 ms of evals against 27.5 ms of source.
+# the order its keybindings need.
 #
 # No zcompile: `source <path>` does not look for a .zwc. That lookup happens for
 # autoloaded functions and for files reached through $fpath, and an explicit

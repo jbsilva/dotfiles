@@ -248,14 +248,13 @@ apt install zsh-autosuggestions zsh-syntax-highlighting
 
 Startup went from **1.71 s** under zplug to **0.20 s** (`just bench-shell`).
 
-The remaining cost is mostly plugins. Four things keep it there, all in `.zsh/rc/`:
+The remaining cost is mostly plugins. Three things keep it there, all in `.zsh/rc/`:
 
 | Change                                                                       | Saved   |
 | ---------------------------------------------------------------------------- | ------- |
 | `uv`, `uvx` and `pixi` completions cached onto `$fpath` rather than `eval`ed | ~230 ms |
 | `brew shellenv` in the login hook only, and `$HOMEBREW_PREFIX` reused        | ~40 ms  |
 | `starship`, `zoxide` and `atuin` init cached to a file and sourced           | ~16 ms  |
-| `mise` activation commented out, since it manages nothing                    | ~20 ms  |
 
 A cached init is keyed on the **resolved path** of the binary, not its mtime. Everything Nix
 installs is a symlink into `/nix/store`, where every file carries mtime `1970-01-01`, so a cache
@@ -370,12 +369,12 @@ imports resolve without extra configuration.
 
 ### Language toolchains
 
-| Language | Managed by        | Why                                            |
-| -------- | ----------------- | ---------------------------------------------- |
-| Python   | `uv`              | per-project interpreter versions               |
-| Node     | `mise` (Homebrew) | `.tool-versions` / `mise.toml`; supersedes nvm |
-| Rust     | `rustup`          | see below                                      |
-| Go       | nixpkgs           | one version is enough here                     |
+| Language | Managed by | Why                              |
+| -------- | ---------- | -------------------------------- |
+| Python   | `uv`       | per-project interpreter versions |
+| Node     | nixpkgs    | one version is enough here       |
+| Rust     | `rustup`   | see below                        |
+| Go       | nixpkgs    | one version is enough here       |
 
 Rust deliberately does **not** use a pinned nixpkgs toolchain. Unlike Python, a newer `rustc` still
 builds older crates, because breaking changes are gated behind editions. The need is toolchain
