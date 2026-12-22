@@ -1,6 +1,6 @@
 //
 // ~/.config/zellij/config.kdl is an out-of-store symlink to this file, placed
-// by nix-darwin/modules/home-manager/programs/zellij.nix on both the MacBook
+// by nix/home/programs/zellij.nix on both the MacBook
 // and the NAS. Edits here take effect without a rebuild.
 //
 // Zellij rewrites this file itself when it upgrades to a version with new

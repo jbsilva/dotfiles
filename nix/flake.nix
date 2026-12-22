@@ -1,5 +1,5 @@
 {
-  description = "nix-darwin system flake";
+  description = "macOS (nix-darwin) and Linux (home-manager) configurations";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -53,7 +53,7 @@
     };
     # ntfs-3g-mac. homebrew-core dropped the FUSE formulae, and this tap keeps
     # them, with bottles. The formula itself is commented out in
-    # modules/homebrew.nix; the tap stays so turning it back on is a one-file
+    # darwin/homebrew.nix; the tap stays so turning it back on is a one-file
     # change there.
     homebrew-gromgit = {
       url = "github:gromgit/homebrew-fuse";
@@ -65,7 +65,7 @@
       flake = false;
     };
 
-    # A collection of `git-*` scripts, packaged in modules/git-extra-commands.nix.
+    # A collection of `git-*` scripts, packaged in darwin/git-extra-commands.nix.
     #
     # An input rather than a `fetchFromGitHub` with a rev and a hash in the
     # module: Renovate cannot compute a fixed-output hash, so that form can only
@@ -75,7 +75,7 @@
       flake = false;
     };
 
-    # Converts CBZ comics to KFX, packaged in modules/cbz2scribecolor.nix. An
+    # Converts CBZ comics to KFX, packaged in darwin/cbz2scribecolor.nix. An
     # input for the same reason as git-extra-commands above.
     cbz2scribecolor = {
       url = "github:vertiman/CBZ2ScribeColor";
@@ -126,7 +126,7 @@
       # with the MacBook.
       #
       # Applied on the machine itself, or through the `just nas-switch` family:
-      #   nix build ~/dotfiles/nix-darwin#homeConfigurations.\"julio@HOST\".activationPackage
+      #   nix build ~/dotfiles/nix#homeConfigurations.\"julio@HOST\".activationPackage
       #   ./result/activate -b hm-bak
       mkHome =
         module:
@@ -142,7 +142,7 @@
       darwinConfigurations.M4 = nix-darwin.lib.darwinSystem {
         inherit specialArgs;
         modules = [
-          ./modules
+          ./darwin
           nix-homebrew.darwinModules.nix-homebrew
           home-manager.darwinModules.home-manager
           nix-index-database.darwinModules.nix-index
@@ -153,17 +153,17 @@
       homeConfigurations = {
         # The Synology boxes, named after their hostnames: the RS2423+ and the
         # DS1522+. Single-user Nix, DSM rather than a distribution, and a store
-        # on a bind-mounted volume. Both import modules/home-manager/synology.nix,
+        # on a bind-mounted volume. Both import home/synology.nix,
         # which carries the shims DSM needs.
-        "julio@nas" = mkHome ./modules/home-manager/nas.nix;
-        "julio@bkp" = mkHome ./modules/home-manager/bkp.nix;
+        "julio@nas" = mkHome ./home/nas.nix;
+        "julio@bkp" = mkHome ./home/bkp.nix;
 
         # Arch on the desktop and Ubuntu under WSL on the work machine. Both
         # take the same module: they are ordinary x86_64 Linux with Nix
         # installed, and .zshrc already tells them apart at runtime through
         # $DOTFILES_PLATFORM. Split them when they need to differ.
-        "julio@arch" = mkHome ./modules/home-manager/linux.nix;
-        "julio@wsl" = mkHome ./modules/home-manager/linux.nix;
+        "julio@arch" = mkHome ./home/linux.nix;
+        "julio@wsl" = mkHome ./home/linux.nix;
       };
     };
 }

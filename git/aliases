@@ -3,7 +3,7 @@
 # This is a git config fragment, not a standalone config. Two files include it:
 #
 #   .gitconfig-global                                  Arch, WSL, Windows
-#   nix-darwin/modules/home-manager/programs/git.nix   macOS and the Synology
+#   nix/home/programs/git.nix   macOS and the Synology
 #
 # One file, so that every machine answers to the same aliases. Add an alias here
 # and nowhere else: a copy kept in either of the two includers is a copy that

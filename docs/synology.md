@@ -12,13 +12,13 @@ This is a runbook for one machine rather than a description of the repo, so it l
 
 What the repo itself holds for this box:
 
-| Path                                           | What                                                     |
-| ---------------------------------------------- | -------------------------------------------------------- |
-| `.zsh/zshrc_synology`                          | The shell half, loaded when `/etc/synoinfo.conf` exists  |
-| `nix-darwin/modules/home-manager/synology.nix` | The home-manager profile that both boxes share           |
-| `nix-darwin/modules/home-manager/nas.nix`      | What the RS2423+ adds, applied with `just nas-switch`    |
-| `nix-darwin/modules/home-manager/bkp.nix`      | The DS1522+ profile, applied with `just nas-switch bkp`  |
-| `Justfile`                                     | The `nas-*` recipes, which run here or drive it over SSH |
+| Path                    | What                                                     |
+| ----------------------- | -------------------------------------------------------- |
+| `.zsh/zshrc_synology`   | The shell half, loaded when `/etc/synoinfo.conf` exists  |
+| `nix/home/synology.nix` | The home-manager profile that both boxes share           |
+| `nix/home/nas.nix`      | What the RS2423+ adds, applied with `just nas-switch`    |
+| `nix/home/bkp.nix`      | The DS1522+ profile, applied with `just nas-switch bkp`  |
+| `Justfile`              | The `nas-*` recipes, which run here or drive it over SSH |
 
 The compose stacks are their own repository, `nas-containers`, because they deploy differently and
 carry credentials.
@@ -267,12 +267,12 @@ for d in ~/.local/share/zsh/plugins/*(/) ~/.oh-my-zsh(N/); do git -C "$d" pull -
 
 Tools come from four places. Prefer them in this order.
 
-**Nix.** `home.packages` in `nix-darwin/modules/home-manager/synology.nix` is where a tool goes now.
-A tool that one box needs alone goes in `nas.nix` or `bkp.nix`. The version is pinned in
-`flake.lock` and moves with the MacBook, `just nas-switch` applies it, and `zshrc_synology` puts the
-profile ahead of both package repositories. `atuin`, `delta`, `difftastic`, `restic`, `zellij`,
-`neovim`, `rustup`, `uv`, `starship`, `zoxide`, `rclone`, `pv`, `progress` and `exiftool` all come
-from there. See "home-manager on the NAS" below.
+**Nix.** `home.packages` in `nix/home/synology.nix` is where a tool goes now. A tool that one box
+needs alone goes in `nas.nix` or `bkp.nix`. The version is pinned in `flake.lock` and moves with the
+MacBook, `just nas-switch` applies it, and `zshrc_synology` puts the profile ahead of both package
+repositories. `atuin`, `delta`, `difftastic`, `restic`, `zellij`, `neovim`, `rustup`, `uv`,
+`starship`, `zoxide`, `rclone`, `pv`, `progress` and `exiftool` all come from there. See
+"home-manager on the NAS" below.
 
 Reach for one of the other three when nixpkgs has no `x86_64-linux` build, or when the tool has to
 keep working with `/nix` unmounted, which is the window between a reboot and the Boot-up task.
@@ -445,10 +445,10 @@ the first activation, in tracked config. Revert it if the installer wrote there.
 
 ## home-manager on the NAS
 
-`homeConfigurations."julio@nas"` and `"julio@bkp"` in `nix-darwin/flake.nix`, with the profiles in
-`modules/home-manager/nas.nix` and `bkp.nix`. Both import `synology.nix`, which holds everything the
-two boxes share. Standalone, because there is no NixOS or nix-darwin there, but they share this
-flake and therefore `flake.lock` with the MacBook.
+`homeConfigurations."julio@nas"` and `"julio@bkp"` in `nix/flake.nix`, with the profiles in
+`nix/home/nas.nix` and `bkp.nix`. Both import `synology.nix`, which holds everything the two boxes
+share. Standalone, because there is no NixOS or nix-darwin there, but they share this flake and
+therefore `flake.lock` with the MacBook.
 
 Each profile is named after its box's hostname in lower case: the RS2423+ is `NAS` and the DS1522+
 is `BKP`. The recipes below read the hostname on the box and build that profile. So the SSH alias
@@ -495,7 +495,7 @@ ssh nas
 . ~/.nix-profile/etc/profile.d/nix.sh
 export TMPDIR=$HOME/.cache/nix-install
 nix build -o ~/.hm-generation \
-  "$HOME/dotfiles/nix-darwin#homeConfigurations.\"julio@nas\".activationPackage"
+  "$HOME/dotfiles/nix#homeConfigurations.\"julio@nas\".activationPackage"
 HOME_MANAGER_BACKUP_EXT=hm-bak ~/.hm-generation/activate
 ```
 
@@ -568,10 +568,10 @@ for _shell in "$HOME/.nix-profile/bin/zsh" /usr/local/bin/zsh; do
 done
 ```
 
-> Build it from the repo root, not from `nix-darwin/`. `programs/zsh.nix` reads `.zshrc` and
-> `.zshenv` from the repo root, which is above the flake directory, so a flake reference that copies
-> only `nix-darwin/` fails with `access to absolute path '/nix/store/.zshenv' is forbidden`. Inside
-> the git clone the whole repo is copied, so the path resolves.
+> Build it from the repo root, not from `nix/`. `programs/zsh.nix` reads `.zshrc` and `.zshenv` from
+> the repo root, which is above the flake directory, so a flake reference that copies only `nix/`
+> fails with `access to absolute path '/nix/store/.zshenv' is forbidden`. Inside the git clone the
+> whole repo is copied, so the path resolves.
 
 ## Pushing from a box
 

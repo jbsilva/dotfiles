@@ -124,6 +124,6 @@
   //
   // Anything pinned as a `fetchFromGitHub` rev plus hash would join it, because Renovate cannot
   // compute a fixed-output hash. That is the reason git-extra-commands is a flake input rather than
-  // a rev in modules/git-extra-commands.nix: `just update` reaches it there.
+  // a rev in nix/darwin/git-extra-commands.nix: `just update` reaches it there.
   enabledManagers: ["github-actions", "custom.regex"],
 }

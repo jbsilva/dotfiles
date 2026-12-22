@@ -59,7 +59,7 @@
     # reads that as an ignore file, so the comments and blank lines in the
     # imported text are fine as-is.
     #########################################################################
-    ignores = lib.splitString "\n" (builtins.readFile ../../../../.gitignore-global) ++ [
+    ignores = lib.splitString "\n" (builtins.readFile ../../../.gitignore-global) ++ [
       # Editor and tooling noise, on top of the OS junk imported above.
       ".idea/"
       "*.swp"

@@ -43,7 +43,7 @@ fi
 ###############################################################################
 # FZF - Command-line fuzzy finder
 #
-# fzf is declared in nix-darwin/modules/packages.nix. Since fzf 0.48 the shell
+# fzf is declared in nix/darwin/packages.nix. Since fzf 0.48 the shell
 # integration (Ctrl-T files, Ctrl-R history, Alt-C cd, ** completion) is emitted
 # by `fzf --zsh`, so no install script or generated ~/.fzf.zsh is needed.
 ###############################################################################
@@ -383,7 +383,7 @@ unset _f
 # already, for compdef.
 #
 # Git's own aliases -- `git co`, `git st` -- are separate, in
-# nix-darwin/modules/home-manager/programs/git.nix.
+# nix/home/programs/git.nix.
 ###############################################################################
 () {
   local omz
@@ -1168,7 +1168,7 @@ _cached_init zoxide zoxide zoxide init zsh
 # and gives Ctrl-R a fuzzy search over all of it.
 #
 # Configured declaratively on the Nix machines, see
-# nix-darwin/modules/home-manager/programs/atuin.nix
+# nix/home/programs/atuin.nix
 #
 # Initialised here rather than by home-manager so it runs after the keybindings
 # section and therefore claims Ctrl-R, and so non-Nix machines pick it up too.

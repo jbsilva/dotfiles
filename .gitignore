@@ -3,7 +3,7 @@
 #
 # ~/.config is a real directory. Only the files listed below are linked back
 # into it from this repo, one by one, by
-# nix-darwin/modules/home-manager/xdg.nix.
+# nix/home/xdg.nix.
 #
 # Never make ~/.config a single symlink to this repo's .config/. Every
 # application then writes its runtime state inside the repo, VM images and all,
@@ -86,8 +86,8 @@
 # Build artifacts / nix
 result
 result-*
-/nix-darwin/result
-/nix-darwin/result-*
+/nix/result
+/nix/result-*
 
 # Editor & OS noise
 *.pyc

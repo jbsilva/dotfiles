@@ -6,8 +6,8 @@ This repository is public. Everything here is safe to commit **because it is enc
 because it is harmless. `secrets.yaml` is the only file, and sops encrypts its values and leaves its
 keys readable, so a diff still shows which secret changed.
 
-The wiring is in [`nix-darwin/modules/secrets.nix`](../nix-darwin/modules/secrets.nix), and which
-key a file is encrypted to is in [`.sops.yaml`](../.sops.yaml).
+The wiring is in [`nix/darwin/secrets.nix`](../nix/darwin/secrets.nix), and which key a file is
+encrypted to is in [`.sops.yaml`](../.sops.yaml).
 
 ## First-time setup
 
@@ -86,8 +86,8 @@ cp ~/.ssh/config ~/.ssh/config.pre-sops
 ## Adding a secret
 
 1. `sops secrets/secrets.yaml`, add a key.
-2. Add a matching entry to `sops.secrets` in `nix-darwin/modules/secrets.nix`, with the `path`,
-   `owner` and `mode` the consumer needs.
+2. Add a matching entry to `sops.secrets` in `nix/darwin/secrets.nix`, with the `path`, `owner` and
+   `mode` the consumer needs.
 3. `just switch`.
 
 ## Adding a machine

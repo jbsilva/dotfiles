@@ -93,7 +93,7 @@
       },
       "options": {
         "nix-darwin": {
-          "expr": "(builtins.getFlake \"${userHome}/dotfiles/nix-darwin\").darwinConfigurations.M4.options",
+          "expr": "(builtins.getFlake \"${userHome}/dotfiles/nix\").darwinConfigurations.M4.options",
         },
       },
     },

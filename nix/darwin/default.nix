@@ -18,6 +18,6 @@
     ./system/meta.nix
     ./system/activation.nix
     ./system/defaults.nix
-    ./home-manager
+    ./home-manager.nix
   ];
 }

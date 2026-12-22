@@ -11,7 +11,7 @@
 # Justfile.
 #
 # programs/zsh.nix is imported unchanged. Nix path literals resolve relative to
-# the file they appear in, so its `../../../../.zshrc` reaches the repo root
+# the file they appear in, so its `../../../.zshrc` reaches the repo root
 # from here as well. The NAS gets the same generated ~/.zshrc as macOS,
 # including $DOTFILES_PLUGINS_FROM_NIX, so .zshrc takes its plugins from here
 # rather than searching the system for them.

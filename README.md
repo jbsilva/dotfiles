@@ -13,7 +13,7 @@ ______________________________________________________________________
 ## How `~/.config` is wired
 
 `~/.config` is a **real directory**. Individual files are linked back into it from this repo by
-`nix-darwin/modules/home-manager/xdg.nix`:
+`nix/home/xdg.nix`:
 
 ```
 ~/.config/nvim                    -> ~/dotfiles/.config/nvim
@@ -77,23 +77,22 @@ that is specific to one platform lives in that platform's directory and is deplo
 
 ### Per platform
 
-| Path          | What it is                                                                                                                                                                                                                |
-| ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nix-darwin/` | **macOS** (the MacBook, main machine). The flake: system + Homebrew + home-manager. Declarative, applied with `just switch`                                                                                               |
-| `linux/`      | **Arch.** `boot/`, `xorg.conf.d/`, `Xsetup` (sddm), `bin/`, `XCompose/` (vendored from [kragen/xcompose]), `xbindkeysrc`, `gitconfig`, and `config/` for the XDG files that are Linux-only (KDE autostart, `user-dirs.*`) |
-| `wsl/`        | **Ubuntu 26.04 under WSL** on the work machine. `zshenv`, `gitconfig`                                                                                                                                                     |
-| `windows/`    | Windows Terminal settings, `gitconfig`                                                                                                                                                                                    |
-| `scripts/`    | Cross-platform helpers and the container-based shell tests                                                                                                                                                                |
-| `secrets/`    | sops-encrypted values, decrypted at activation. See [secrets/README.md](secrets/README.md)                                                                                                                                |
-| `docs/`       | Runbooks for a machine rather than for this repo: [Synology](docs/synology.md), [WireGuard on it](docs/synology-wireguard.md)                                                                                             |
+| Path       | What it is                                                                                                                                                                                                                |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nix/`     | The flake. `darwin/` is **macOS** (the MacBook, main machine): system, Homebrew and packages, applied with `just switch`. `home/` is home-manager, for every machine                                                      |
+| `linux/`   | **Arch.** `boot/`, `xorg.conf.d/`, `Xsetup` (sddm), `bin/`, `XCompose/` (vendored from [kragen/xcompose]), `xbindkeysrc`, `gitconfig`, and `config/` for the XDG files that are Linux-only (KDE autostart, `user-dirs.*`) |
+| `wsl/`     | **Ubuntu 26.04 under WSL** on the work machine. `zshenv`, `gitconfig`                                                                                                                                                     |
+| `windows/` | Windows Terminal settings, `gitconfig`                                                                                                                                                                                    |
+| `scripts/` | Cross-platform helpers and the container-based shell tests                                                                                                                                                                |
+| `secrets/` | sops-encrypted values, decrypted at activation. See [secrets/README.md](secrets/README.md)                                                                                                                                |
+| `docs/`    | Runbooks for a machine rather than for this repo: [Synology](docs/synology.md), [WireGuard on it](docs/synology-wireguard.md)                                                                                             |
 
 The Synology boxes (RS2423+ and DS1522+, DSM 7.x) have no directory of their own. Their shell half
-is `.zsh/zshrc_synology`. Their packages are `nix-darwin/modules/home-manager/synology.nix`, plus
-`nas.nix` or `bkp.nix` for what one box needs alone. Everything else about them is in
-[docs/synology.md](docs/synology.md).
+is `.zsh/zshrc_synology`. Their packages are `nix/home/synology.nix`, plus `nas.nix` or `bkp.nix`
+for what one box needs alone. Everything else about them is in [docs/synology.md](docs/synology.md).
 
-Arch and WSL share `nix-darwin/modules/home-manager/linux.nix`. They keep their `linux/` and `wsl/`
-directories for the files Nix does not place: X11, the bootloader, KDE autostart.
+Arch and WSL share `nix/home/linux.nix`. They keep their `linux/` and `wsl/` directories for the
+files Nix does not place: X11, the bootloader, KDE autostart.
 
 > Linux-only XDG files live in `linux/config/`, **not** `.config/`. Because `~/.config` is one
 > symlink shared by every machine, anything put in `.config/` shows up on macOS too. Symlink
@@ -124,24 +123,23 @@ rot unnoticed. Which word goes where is under "Spell checking" in [AGENTS.md](AG
 actively maintained Just extension, and it downloads nothing: it uses the `just` and `just-lsp`
 binaries from `packages.nix`.
 
-> macOS git config is **not** in `.gitconfig-*`; it is generated by
-> `nix-darwin/modules/home-manager/programs/git.nix` into `~/.config/git/config`. The `linux/`,
-> `wsl/` and `windows/` `gitconfig` files are for the machines without Nix, and each one `include`s
-> `~/.gitconfig-global`.
+> macOS git config is **not** in `.gitconfig-*`; it is generated by `nix/home/programs/git.nix` into
+> `~/.config/git/config`. The `linux/`, `wsl/` and `windows/` `gitconfig` files are for the machines
+> without Nix, and each one `include`s `~/.gitconfig-global`.
 
 ______________________________________________________________________
 
 ## macOS: nix-darwin
 
-The flake lives in `nix-darwin/` and the configuration is named after the host (`M4`). Package
-management is split three ways on purpose:
+The flake lives in `nix/` and the configuration is named after the host (`M4`). Package management
+is split three ways on purpose:
 
-- **nixpkgs** (`modules/packages.nix`): CLI tooling, grouped by purpose.
-- **Homebrew** (`modules/homebrew.nix`): GUI casks, and formulae that move faster than nixpkgs
+- **nixpkgs** (`darwin/packages.nix`): CLI tooling, grouped by purpose.
+- **Homebrew** (`darwin/homebrew.nix`): GUI casks, and formulae that move faster than nixpkgs
   (`yt-dlp`) or are macOS-specific (`pinentry-mac`). Taps are pinned as flake inputs and
   `mutableTaps = false`, so `brew` cannot drift.
-- **home-manager** (`modules/home-manager/`): per-user config for git, gnupg, direnv and zsh, plus
-  `activation/` scripts for things macOS offers no API for (default apps, removing login items).
+- **home-manager** (`home/`): per-user config for git, gnupg, direnv and zsh, plus `activation/`
+  scripts for things macOS offers no API for (default apps, removing login items).
 
 Homebrew 6 refuses formulae and casks from non-official taps unless they are trusted. nix-darwin
 handles that declaratively, because every Brewfile entry it generates carries `trusted: true`.
@@ -177,28 +175,28 @@ whole app bundles nobody asked for.
 `nh` is installed as a friendlier front-end: `just nhs` wraps `nh darwin switch`, which shows a
 package diff automatically.
 
-Garbage collection and store optimisation also run on a timer (`modules/nix.nix`), so manual `gc` is
+Garbage collection and store optimisation also run on a timer (`darwin/nix.nix`), so manual `gc` is
 rarely needed.
 
 ### Two gotchas worth knowing
 
 **1. The flake only sees git-tracked files.**
 
-The flake resolves to `git+file:///Users/julio/dotfiles?dir=nix-darwin`, so Nix copies the _git
-tree_, not the working directory. A brand-new file is invisible until it is staged:
+The flake resolves to `git+file:///Users/julio/dotfiles?dir=nix`, so Nix copies the _git tree_, not
+the working directory. A brand-new file is invisible until it is staged:
 
 ```
-error: Path 'nix-darwin/modules/foo.nix' in the repository ... is not tracked by Git.
+error: Path 'nix/darwin/foo.nix' in the repository ... is not tracked by Git.
 ```
 
-Fix with `git add nix-darwin/modules/foo.nix`. Modifications to already-tracked files are picked up
-without staging.
+Fix with `git add nix/darwin/foo.nix`. Modifications to already-tracked files are picked up without
+staging.
 
 **2. `.zshrc` is baked into the Nix store.**
 
-`modules/home-manager/programs/zsh.nix` does `initContent = builtins.readFile ../../../../.zshrc`,
-so `~/.zshrc` is a read-only symlink into `/nix/store`. Editing `.zshrc` in this repo has no effect
-until `just switch`. To iterate quickly, test in a throwaway `ZDOTDIR`:
+`home/programs/zsh.nix` does `initContent = builtins.readFile ../../../.zshrc`, so `~/.zshrc` is a
+read-only symlink into `/nix/store`. Editing `.zshrc` in this repo has no effect until
+`just switch`. To iterate quickly, test in a throwaway `ZDOTDIR`:
 
 ```sh
 mkdir -p /tmp/zt && cp .zshrc /tmp/zt/.zshrc
@@ -216,10 +214,9 @@ One `.zshrc` runs on every machine. It sets `$DOTFILES_PLATFORM` to `macos`, `ws
 network from inside `.zshrc` on first run, pinned nothing, and both have been unmaintained for
 years.
 
-- Wherever home-manager runs, plugins are **Nix packages** declared in
-  `nix-darwin/modules/home-manager/programs/zsh.nix` and sourced straight out of `/nix/store`. That
-  is macOS, the Synology, Arch and WSL. `~/.zshenv` exports `DOTFILES_PLUGINS_FROM_NIX=1` and
-  `.zshrc` skips its own search.
+- Wherever home-manager runs, plugins are **Nix packages** declared in `nix/home/programs/zsh.nix`
+  and sourced straight out of `/nix/store`. That is macOS, the Synology, Arch and WSL. `~/.zshenv`
+  exports `DOTFILES_PLUGINS_FROM_NIX=1` and `.zshrc` skips its own search.
 - On a machine with no Nix, `.zshrc` sources whatever the **system package manager** installed,
   searching the usual prefixes (`/usr/share`, `/opt/share` for Entware, Homebrew, `~/.local/share`).
   Anything missing is skipped, so a box with no plugins at all still gets a working shell.
@@ -275,8 +272,7 @@ fork, not the parse.
 ### History: Atuin
 
 [Atuin] replaces the flat `~/.zsh_history` with SQLite, recording exit code, duration, cwd and
-session for every command. Configured declaratively in
-`nix-darwin/modules/home-manager/programs/atuin.nix`.
+session for every command. Configured declaratively in `nix/home/programs/atuin.nix`.
 
 | Key      | Does                                                                                    |
 | -------- | --------------------------------------------------------------------------------------- |
@@ -312,8 +308,8 @@ atuin import auto && atuin sync      # import reads the existing ~/.zsh_history
 **Synology RS2423+ (DSM 7.x)**: `.zsh/zshrc_synology`, loaded when `/etc/synoinfo.conf` exists. Puts
 Entware's `/opt/bin` ahead of DSM's older tools and adds `opkg`/`synosystemctl`/compose aliases. On
 SSH login the shell auto-attaches to a zellij session named after the host. `just nas-switch`
-applies the home-manager profile in `nix-darwin/modules/home-manager/nas.nix`. The DS1522+ is the
-same kind of box with the profile in `bkp.nix`, and `just nas-switch bkp` applies it.
+applies the home-manager profile in `nix/home/nas.nix`. The DS1522+ is the same kind of box with the
+profile in `bkp.nix`, and `just nas-switch bkp` applies it.
 
 Everything else about that box is in **[docs/synology.md](docs/synology.md)**: Entware, terminfo
 over SSH, zellij nesting, which of `scp` and `rsync` reaches which path, single-user Nix on a bind
@@ -321,8 +317,8 @@ mount, and mosh. That is a runbook for one machine rather than a description of 
 lives beside the other one.
 
 **Arch (desktop) and Ubuntu 26.04 under WSL (work)**: both take the standalone home-manager profile
-in `nix-darwin/modules/home-manager/linux.nix`, so `~/.zshrc`, `~/.zshenv` and the `~/.config` links
-are written rather than symlinked by hand. See [New machine](#new-machine).
+in `nix/home/linux.nix`, so `~/.zshrc`, `~/.zshenv` and the `~/.config` links are written rather
+than symlinked by hand. See [New machine](#new-machine).
 
 `.zsh/zshrc_wsl` is the WSL-only half. It sets `BROWSER=wslview`, maps `pbcopy`/`pbpaste` onto
 `clip.exe`/PowerShell so scripts stay portable, and strips the inherited Windows `PATH` entries that
@@ -473,15 +469,15 @@ See [secrets/README.md](secrets/README.md).
 host. It writes `~/.zshrc`, `~/.zshenv` and the `~/.config` links, exactly as on macOS:
 
 ```sh
-nix run home-manager -- switch --flake ~/dotfiles/nix-darwin#julio@arch   # or @wsl
+nix run home-manager -- switch --flake ~/dotfiles/nix#julio@arch   # or @wsl
 just nas-switch                                                          # the RS2423+
 just nas-switch bkp                                                      # the DS1522+
 ```
 
-Arch and WSL share `nix-darwin/modules/home-manager/linux.nix`. The Synology boxes share
-`synology.nix`, because DSM needs shims that nothing else does. All three read the same `.zshrc` and
-the same `git/aliases` as the MacBook. That is the point of the profile: one alias list and one
-`.zshrc`, rather than a copy per machine that nothing keeps in step.
+Arch and WSL share `nix/home/linux.nix`. The Synology boxes share `synology.nix`, because DSM needs
+shims that nothing else does. All three read the same `.zshrc` and the same `git/aliases` as the
+MacBook. That is the point of the profile: one alias list and one `.zshrc`, rather than a copy per
+machine that nothing keeps in step.
 
 **A machine with no Nix at all**: link the shell paths and point git at the matching per-platform
 config. `.gitconfig-global` and `.gitignore-global` exist for this case.

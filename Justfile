@@ -3,11 +3,11 @@
 #   just            list every recipe
 #   just switch     apply the nix-darwin configuration
 #
-# `just` is declared in nix-darwin/modules/packages.nix.
+# `just` is declared in nix/darwin/packages.nix.
 
 # The nix-darwin configuration in flake.nix is named after this host.
 host := "M4"
-flake := justfile_directory() / "nix-darwin"
+flake := justfile_directory() / "nix"
 
 # Show the available recipes
 default:
@@ -228,7 +228,7 @@ profile-shell *ARGS:
 #
 # Each recipe below serves both sides. On the NAS it does the work; anywhere
 # else it drives the box over SSH. `just` reaches the NAS through
-# home-manager/synology.nix.
+# nix/home/synology.nix.
 #
 # The test is /usr/syno, DSM's own tree, rather than the platform: WSL is
 # x86_64-linux as well, so a `[linux]` attribute would send it down the local
@@ -263,7 +263,7 @@ nas-switch box=nas_host:
       profile=$(hostname | tr '[:upper:]' '[:lower:]') && \
       /usr/local/bin/git -C ~/dotfiles pull --ff-only && \
       TMPDIR=$HOME/.cache/nix-install nix build -o ~/.hm-generation \
-        "$HOME/dotfiles/nix-darwin#homeConfigurations.\"julio@$profile\".activationPackage" && \
+        "$HOME/dotfiles/nix#homeConfigurations.\"julio@$profile\".activationPackage" && \
       HOME_MANAGER_BACKUP_EXT=hm-bak ~/.hm-generation/activate; \
     else \
       ssh {{ box }} '. ~/.nix-profile/etc/profile.d/nix.sh && just -f ~/dotfiles/Justfile nas-switch'; \
@@ -274,7 +274,7 @@ nas-diff box=nas_host:
     if [ -d /usr/syno ]; then \
       profile=$(hostname | tr '[:upper:]' '[:lower:]') && \
       TMPDIR=$HOME/.cache/nix-install nix build --no-link --print-out-paths \
-        "$HOME/dotfiles/nix-darwin#homeConfigurations.\"julio@$profile\".activationPackage"; \
+        "$HOME/dotfiles/nix#homeConfigurations.\"julio@$profile\".activationPackage"; \
     else \
       ssh {{ box }} '. ~/.nix-profile/etc/profile.d/nix.sh && just -f ~/dotfiles/Justfile nas-diff'; \
     fi

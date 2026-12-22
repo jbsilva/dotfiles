@@ -88,7 +88,7 @@ rev = "44.93.5"
 hooks = [{ id = "renovate-config-validator", args = ["--strict"] }]
 
 # Nix. These are `local` because they are already installed by
-# nix-darwin/modules/packages.nix, so there is nothing to fetch.
+# nix/darwin/packages.nix, so there is nothing to fetch.
 [[repos]]
 repo = "local"
 

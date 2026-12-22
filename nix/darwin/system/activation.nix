@@ -4,7 +4,7 @@
   # Root-level activation.
   #
   # The Adobe, OneDrive and Ollama blocks below look like duplicates of
-  # home-manager/activation/disable-*.nix, and they overlap on purpose: the
+  # ../../home/activation/disable-*.nix, and they overlap on purpose: the
   # launchd `gui/$UID` domain, ~/Library and the login-item list are the user's
   # and belong there, while the `system` domain, /Library and /Applications
   # need root and can only be done here. Neither half covers the other.

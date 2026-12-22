@@ -213,7 +213,7 @@ require('lazy').setup({
 
   ----------------------------------------------------------
   --> fzf-lua: fuzzy finder over lists
-  --  Needs fd, ripgrep and fzf, all declared in nix-darwin/modules/packages.nix.
+  --  Needs fd, ripgrep and fzf, all declared in nix/darwin/packages.nix.
   --  <C-p> files, 'b buffers, 'r live grep, 'c git status, <leader>H help
   --
   --  Replaced nvim-telescope/telescope.nvim, which needed plenary,

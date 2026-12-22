@@ -23,7 +23,7 @@ if ! command -v gitleaks >/dev/null 2>&1; then
 pre-commit: gitleaks not found, skipping secret scan.
             Install it so this hook can protect you:
               nix profile install nixpkgs#gitleaks
-            (it is also declared in nix-darwin/modules/packages.nix)
+            (it is also declared in nix/darwin/packages.nix)
 EOF
   exit 0
 fi

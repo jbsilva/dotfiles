@@ -139,7 +139,7 @@ jobs:
         # arguments and broken imports in seconds instead of pulling the world.
         run: |
           nix eval --raw \
-            ./nix-darwin#darwinConfigurations.M4.system.drvPath
+            ./nix#darwinConfigurations.M4.system.drvPath
 
   # ---------------------------------------------------------------------------
   # The shell config on the platforms this MacBook cannot be: WSL, Synology
