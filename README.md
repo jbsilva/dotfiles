@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configuration for macOS (nix-darwin + Homebrew), Arch Linux and WSL.
+Personal configuration for macOS (nix-darwin + Homebrew), Arch Linux, WSL and two Synology boxes.
 
 ```
 just            # list every task

@@ -41,10 +41,7 @@
       ];
     };
 
-    nixPath = [
-      "nixpkgs=${nixpkgs}"
-      "darwin-config=${toString ../flake.nix}"
-    ];
+    nixPath = [ "nixpkgs=${nixpkgs}" ];
 
     registry = {
       nixpkgs = {

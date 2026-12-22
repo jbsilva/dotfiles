@@ -161,8 +161,7 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Neovim: prove the lazy.nvim spec still resolves and every config module
-  # loads. This is the check that would have caught the treesitter `main`
-  # branch needing the tree-sitter CLI.
+  # loads.
   # ---------------------------------------------------------------------------
   neovim:
     name: Neovim
@@ -170,10 +169,7 @@ jobs:
     # `require('options')`, `require('plugins.config.lsp')` and the rest resolve
     # through runtimepath, which means $XDG_CONFIG_HOME/nvim/lua. Point it at
     # this repo's .config so that is the nvim tree under test.
-    #
-    # This was .config-ci, a directory that does not exist, and it was set on
-    # the install step only. So nothing was ever on the runtimepath and every
-    # require failed -- including the ones inside init.lua.
+    # It is set on the job because both steps need it.
     env:
       XDG_CONFIG_HOME: ${{ github.workspace }}/.config
     steps:
