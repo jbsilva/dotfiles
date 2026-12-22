@@ -134,8 +134,26 @@
           pkgs = nixpkgs.legacyPackages."x86_64-linux";
           modules = [ module ];
         };
+
+      # The machines that work on this repo: the MacBook, and Arch, WSL and CI.
+      forEachSystem = nixpkgs.lib.genAttrs [
+        "aarch64-darwin"
+        "x86_64-linux"
+      ];
     in
     {
+      # The tools behind the git hooks. The .envrc at the repo root loads it
+      # through direnv, and the CI lint job runs prek inside it.
+      devShells = forEachSystem (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          default = pkgs.mkShellNoCC { packages = import ./lint-tools.nix pkgs; };
+        }
+      );
+
       # Update:  nix flake update
       # Rebuild: sudo darwin-rebuild --show-trace switch --flake .#M4
       # GC and store optimisation are handled automatically by nix.gc and nix.optimise.

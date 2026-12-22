@@ -1,4 +1,4 @@
-{ link, ... }:
+{ link, pkgs, ... }:
 {
   imports = [
     ./common.nix
@@ -14,6 +14,10 @@
     ./activation/disable-adobe-creative-cloud.nix
     ./activation/tflint-plugins.nix
   ];
+
+  # The linters are on $PATH everywhere, so a commit made outside the dev shell,
+  # from a GUI client for one, still finds what the git hooks call.
+  home.packages = import ../lint-tools.nix pkgs;
 
   # ~/.config is a real directory, with only the files tracked in git linked back
   # into it. Everything else an application writes there stays out of the repo.

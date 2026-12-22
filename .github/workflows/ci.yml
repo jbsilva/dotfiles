@@ -35,7 +35,7 @@ jobs:
 
       - name: gitleaks (full history)
         run: |
-          nix run nixpkgs#gitleaks -- git \
+          nix develop ./nix --command gitleaks git \
             --config .gitleaks.toml \
             --no-banner --redact --verbose
 
@@ -56,19 +56,11 @@ jobs:
       - uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
 
       - name: prek run --all-files
-        # The `local` hooks call tools straight off $PATH, so they have to be in
-        # the shell prek runs under.
+        # The `local` hooks call tools straight off $PATH. The dev shell has them,
+        # at the versions in flake.lock.
         run: |
-          nix shell \
-            nixpkgs#prek \
-            nixpkgs#nixfmt \
-            nixpkgs#statix \
-            nixpkgs#deadnix \
-            nixpkgs#shellcheck \
-            nixpkgs#zsh \
-            nixpkgs#stylua \
-            nixpkgs#gitleaks \
-            --command prek run --all-files --show-diff-on-failure
+          nix develop ./nix --command \
+            prek run --all-files --show-diff-on-failure
 
   # ---------------------------------------------------------------------------
   # The workflow files themselves (https://docs.zizmor.sh). The zizmor hook

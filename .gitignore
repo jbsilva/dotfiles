@@ -89,6 +89,11 @@ result-*
 /nix/result
 /nix/result-*
 
+# direnv: .envrc only loads the dev shell. The global gitignore hides the file, so
+# it needs an exception here.
+!/.envrc
+.direnv/
+
 # Editor & OS noise
 *.pyc
 __pycache__/

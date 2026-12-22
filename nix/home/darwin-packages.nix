@@ -1,7 +1,8 @@
 { pkgs, ... }:
 {
   # CLI and developer tools that only the Mac needs. What other machines need as
-  # well is in common.nix. Homebrew has the GUI apps and the formulae that move
+  # well is in common.nix, and the linters behind the git hooks are in
+  # ../lint-tools.nix. Homebrew has the GUI apps and the formulae that move
   # faster than nixpkgs, see ../darwin/homebrew.nix.
   home.packages = with pkgs; [
     # -------------------------------------------------------------------------
@@ -13,14 +14,10 @@
     nix-tree # interactive dependency explorer for a store path
     nil # Nix language server
     nixd # Nix language server with flake-aware completion
-    nixfmt # official Nix formatter
-    statix # lints Nix for antipatterns
-    deadnix # finds unused Nix bindings (e.g. an unused `pkgs` argument)
 
     # -------------------------------------------------------------------------
     # Secrets & safety
     # -------------------------------------------------------------------------
-    gitleaks # secret scanner; run by the pre-commit hook
     age # modern, small file encryption
     sops # encrypted secrets in git, works with age
 
@@ -72,16 +69,10 @@
     hyperfine # statistically sound benchmarking
     tokei # lines-of-code stats
     shfmt # shell script formatter
-    # From nixpkgs rather than Homebrew, so `just lint` and the CI lint job run
-    # the same build. Every other hook binary already comes from here, and the
-    # workflow calls `nix shell nixpkgs#shellcheck`.
-    shellcheck # shell script linter; run by the pre-commit hook
-    stylua # Lua formatter
     ruff # Python linter/formatter
     typos # source-code spell checker
     actionlint # linter for GitHub Actions workflows
     # zizmor  # `uv tool install zizmor`: PyPI ships releases nixpkgs has not packaged yet
-    prek # runs the git hooks in prek.toml; drop-in pre-commit replacement in Rust
     ast-grep # structural search & rewrite, by syntax tree rather than regex
     tealdeer # `tldr` client: practical examples instead of full man pages
     prettier # formats JS/TS, JSON, CSS, Markdown and YAML

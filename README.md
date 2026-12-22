@@ -435,6 +435,11 @@ just test-shell     # WSL/Synology/bare-Linux containers (needs docker)
 
 CI runs `prek run --all-files` rather than a step per tool, so the hooks and CI cannot drift apart.
 
+The linters that the hooks take from `$PATH` are listed once, in `nix/lint-tools.nix`. The MacBook
+has them installed. On Arch and WSL, `.envrc` loads the same list as a dev shell through direnv,
+after one `direnv allow`. CI runs the hooks inside that dev shell, so the versions come from
+`flake.lock` on every machine. Without direnv, `nix develop ./nix` opens it by hand.
+
 > `typos` sets `ignore-hidden = false`. It skips hidden paths by default, which in a dotfiles repo
 > means skipping `.zshrc`, `.zsh/` and `.config/`, which is nearly everything.
 
