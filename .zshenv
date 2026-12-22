@@ -3,8 +3,7 @@
 #
 # Read by every zsh, before .zshrc and before the terminal is set up. Keep it
 # small and side-effect free: scripts and cron shells run it too. On the Nix
-# machines it is not symlinked -- nix-darwin reads it into
-# `programs.zsh.envExtra`. See "New machine" in README.md.
+# machines the ~/.zshenv that home-manager writes sources it. See "New machine" in README.md.
 ###############################################################################
 
 # terminfo search path.

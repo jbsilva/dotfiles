@@ -4,11 +4,6 @@
 # License: GPL v3
 # Email: julio@juliobs.com
 
-# Synology-only. Kept as a readonly-ish local in each function rather than a
-# top-level assignment, which exported SYNOSHARE into every shell on every
-# platform just by sourcing this file.
-_synoshare_bin() { print /usr/syno/sbin/synoshare }
-
 # Mount Synology shares using passwords from Vault
 function mount_share()
 {
@@ -30,7 +25,7 @@ function mount_share()
 	EOF
     )"
 
-    local SYNOSHARE="$(_synoshare_bin)"
+    local SYNOSHARE=/usr/syno/sbin/synoshare
 
     # Check synoshare
     if [[ ! -e $SYNOSHARE ]]; then
@@ -57,22 +52,4 @@ function mount_share()
         sudo $SYNOSHARE --enc_mount $SHARE \
             "$(vault kv get -mount=kv -field=pw $SHARE)"
     done
-}
-
-
-# Unmount
-function unmount_share()
-{
-    local SYNOSHARE="$(_synoshare_bin)"
-    sudo "$SYNOSHARE" --enc_unmount "$@"
-}
-
-# Unmount all decripted shares
-function unmount_all_shares()
-{
-    local SYNOSHARE="$(_synoshare_bin)"
-    local SHARES
-    SHARES="$(sudo "${SYNOSHARE}" --enum DEC | sed '1,2d;:a;N;$!ba;s/\n/ /g')"
-    print "Unmounting ${SHARES}"
-    print -r -- ${SHARES} | xargs sudo "$SYNOSHARE" --enc_unmount
 }

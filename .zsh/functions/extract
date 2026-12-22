@@ -1,0 +1,36 @@
+#!/usr/bin/env zsh
+# Extract any archive with one command.
+# Uses ouch where available; falls back to the case statement below on
+# machines with only the base utilities, such as the NAS.
+function extract() {
+  if (( $# == 0 )); then
+    print "Usage: extract FILE..." >&2
+    return 1
+  fi
+  if (( $+commands[ouch] )); then
+    ouch decompress "$@"
+    return
+  fi
+  local f
+  for f in "$@"; do
+    if [[ ! -f $f ]]; then
+      print "extract: no such file: $f" >&2
+      continue
+    fi
+    case $f in
+      *.tar.bz2|*.tbz2) tar xjf   "$f" ;;
+      *.tar.gz|*.tgz)   tar xzf   "$f" ;;
+      *.tar.xz|*.txz)   tar xJf   "$f" ;;
+      *.tar.zst)        tar --zstd -xf "$f" ;;
+      *.tar)            tar xf    "$f" ;;
+      *.bz2)            bunzip2   "$f" ;;
+      *.gz)             gunzip    "$f" ;;
+      *.xz)             unxz      "$f" ;;
+      *.zip)            unzip     "$f" ;;
+      *.7z)             7z x      "$f" ;;
+      *.rar)            unrar x   "$f" ;;
+      *.Z)              uncompress "$f" ;;
+      *) print "extract: unknown archive type: $f" >&2 ;;
+    esac
+  done
+}

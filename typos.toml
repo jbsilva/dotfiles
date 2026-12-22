@@ -34,12 +34,12 @@ extend-ignore-re = ['\bage1[0-9a-z]+']
 [default.extend-words]
 # "Pn" is a valid identifier, not a misspelling of "PIN"/"Pan".
 Pn = "Pn"
-# `cleand` is the name of the clean-directory helper in .zsh/cleand.zsh, not a
+# `cleand` is the name of the clean-directory helper in .zsh/functions/cleand, not a
 # misspelling of "cleaned".
 cleand = "cleand"
-# `ba` is a sed branch label in .zsh/mount_share.zsh (`:a;N;$!ba`).
+# `ba` is a sed branch label in .zsh/functions/mount_share (`:a;N;$!ba`).
 ba = "ba"
-# terminfo capability names used for key bindings in .zshrc.
+# terminfo capability names used for key bindings in .zsh/rc/60-keys.zsh.
 kend = "kend"
 # `nast` is the Tailscale Host block for the NAS in ~/.ssh/config, next to the
 # LAN one named `nas`. Not a misspelling of "nasty" or "mast".

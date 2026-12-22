@@ -1,0 +1,20 @@
+#!/usr/bin/env zsh
+# Update the Claude Code plugins.
+#
+# Builtin plugins ship with Claude Code and managed ones come from the
+# organization, so neither is ours to update. The list goes into an array
+# rather than a pipe so that each update keeps the terminal on stdin and can
+# still ask before it accepts a changed marketplace command.
+claude-plugins-update() {
+  setopt localoptions pipefail
+  claude plugin marketplace update || return
+  local list entry rc=0
+  list=$(claude plugin list --json \
+    | jq -r '.[] | select(((.id | endswith("@builtin")) or .scope == "managed") | not)
+                 | "\(.scope) \(.id)"') || return
+  local -a plugins=(${(f)list})
+  for entry in "${plugins[@]}"; do
+    claude plugin update --scope "${entry%% *}" "${entry#* }" || rc=1
+  done
+  return rc
+}

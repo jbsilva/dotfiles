@@ -1,6 +1,6 @@
 #!/usr/bin/env zsh
 # -----------------------------------------------------------------------------
-# File:        zot_push.zsh
+# File:        zot-push
 # Description: Push a local Docker image to a remote Zot registry via SSH tunnel
 # Author:      Julio Batista Silva
 # Email:       julio@juliobs.com
@@ -8,8 +8,6 @@
 # License:     GPL v3 - https://www.gnu.org/licenses/gpl-3.0.html
 # -----------------------------------------------------------------------------
 # Usage:
-#   source this file from .zshrc, then call:
-#
 #   zot-push <server> <image> [--colima-profile <name>] [--local-port <num>]
 #            [--remote-port <num>]
 #

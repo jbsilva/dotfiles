@@ -9,7 +9,7 @@
     # These install under the plain names and so shadow the BSD ones on $PATH;
     # /usr/bin/find and friends stay reachable by full path. No g-prefixed
     # aliases -- that is the separate coreutils-prefixed package -- so scripts
-    # feature-detect instead, as .zsh/rm_regex.zsh does.
+    # feature-detect instead, as .zsh/functions/rm_regex does.
     # -------------------------------------------------------------------------
     bash # macOS ships 3.2.57 from 2007; this puts 5.x first on $PATH
     coreutils # ls, cp, date, stat...

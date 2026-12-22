@@ -1,4 +1,9 @@
-{ pkgs, lib, ... }:
+{
+  dotfiles,
+  lib,
+  pkgs,
+  ...
+}:
 let
   ###########################################################################
   # Plugins, sourced straight out of /nix/store.
@@ -45,7 +50,8 @@ let
   # zsh-syntax-highlighting everywhere else.
   ###########################################################################
   patinaInit = ''
-    if [[ -x ${pkgs.zsh-patina}/bin/zsh-patina ]]; then
+    # Skipped in a Neovim :terminal, where .zshrc stops early as well.
+    if [[ -z $VIMRUNTIME && -x ${pkgs.zsh-patina}/bin/zsh-patina ]]; then
       eval "$(${pkgs.zsh-patina}/bin/zsh-patina activate)"
     fi
   '';
@@ -54,10 +60,13 @@ in
   ###########################################################################
   # Zsh
   #
-  # ~/.zshrc is shared with the Linux, WSL and Synology machines, which have no
-  # Nix, so it stays self-contained: history, options, aliases and keybindings
-  # all live there. This module only supplies the plugins, and signals that via
+  # The repo's .zshrc also runs on machines without Nix, so it stays
+  # self-contained: history, options, aliases and keybindings are all in .zsh/rc.
+  # This module only supplies the plugins, and signals that via
   # DOTFILES_PLUGINS_FROM_NIX so .zshrc knows not to look for system ones.
+  #
+  # The generated ~/.zshrc and ~/.zshenv source the files in the clone, so an
+  # edit there reaches the next shell with no `just switch`.
   ###########################################################################
   programs.zsh = {
     enable = true;
@@ -84,18 +93,16 @@ in
     # fzf-tab is passed as a path rather than sourced with the others: it has to
     # load after compinit, which runs inside .zshrc, so .zshrc sources it there.
     #
-    # .zshenv is appended for the same reason .zshrc feeds initContent: the
-    # non-Nix machines symlink it, so it stays a plain file.
     envExtra = ''
       export DOTFILES_PLUGINS_FROM_NIX=1
       export DOTFILES_FZF_TAB=${pkgs.zsh-fzf-tab}/share/fzf-tab/fzf-tab.plugin.zsh
       export DOTFILES_OMZ=${pkgs.oh-my-zsh}/share/oh-my-zsh
-    ''
-    + builtins.readFile ../../../.zshenv;
+      source ${dotfiles}/.zshenv
+    '';
 
     initContent = lib.mkMerge [
       (lib.mkOrder 900 sourcePlugins)
-      (lib.mkOrder 1000 (builtins.readFile ../../../.zshrc))
+      (lib.mkOrder 1000 "source ${dotfiles}/.zshrc")
       (lib.mkOrder 1500 patinaInit)
     ];
   };

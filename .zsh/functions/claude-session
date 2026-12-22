@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+# Print the id of the newest Claude Code session and the end of its transcript.
+claude-session() {
+  local file=$(ls -t ~/.claude/projects/**/*.jsonl | head -1)
+  echo "Session ID: $(basename $file .jsonl)"
+  tail -5 "$file" | jq '.message.content[0].text // .message.content // empty' 2>/dev/null
+}

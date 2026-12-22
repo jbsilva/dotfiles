@@ -67,9 +67,11 @@ that is specific to one platform lives in that platform's directory and is deplo
 | Path                                     | Maps to                                                                                      |
 | ---------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `.zshenv`                                | `~/.zshenv`, for the little that must be set before zsh touches the terminal                 |
-| `.zshrc`                                 | `~/.zshrc`, one file for every machine. Branches on `$DOTFILES_PLATFORM`                     |
-| `.zsh/`                                  | `~/.zsh`, where every `*.zsh` is auto-sourced                                                |
-| `.zsh/zshrc_{macos,linux,wsl,synology}`  | Per-platform sections, loaded by `.zshrc`                                                    |
+| `.zshrc`                                 | Sourced by `~/.zshrc` on every machine. Loads the sections in `.zsh/rc/`                     |
+| `.zsh/rc/`                               | The shell config, one file per subject, sourced in the order of their numbers                |
+| `.zsh/functions/`                        | One function per file, autoloaded on first use                                               |
+| `.zsh/completions/`                      | Completion files on `$fpath`                                                                 |
+| `.zsh/zshrc_{macos,linux,wsl,synology}`  | Per-platform sections, loaded by `.zsh/rc/70-platform.zsh`                                   |
 | `.config/`                               | Linked file-by-file into `~/.config` (see above). Cross-platform only                        |
 | `.config/nvim/`                          | Neovim: lazy.nvim + native LSP                                                               |
 | `.gitconfig-global`, `.gitignore-global` | The base git config a machine with no Nix includes                                           |
@@ -112,7 +114,7 @@ repository, `nas-containers`, since they deploy differently and carry credential
 [Renovate] keeps the two sets of pins current: the SHA-pinned actions in `.github/workflows/` and
 the hook `rev`s in `prek.toml`. It is deliberately not pointed at `flake.lock`. That is
 `just update`'s job, and `nixpkgs-unstable` moves several times a day. `renovate-check` in
-`.zsh/renovate_check.zsh` runs the same rules locally and shows what is being held back.
+`.zsh/functions/renovate-check` runs the same rules locally and shows what is being held back.
 
 Two spell checkers, with different jobs: `typos` catches real misspellings anywhere and gates
 commits, while cSpell (`cspell.json`, word list in `.cspell/dotfiles.txt`) covers prose and comments
@@ -181,9 +183,9 @@ package diff automatically.
 Garbage collection and store optimisation also run on a timer (`darwin/nix.nix`), so manual `gc` is
 rarely needed.
 
-### Two gotchas worth knowing
+### One gotcha worth knowing
 
-**1. The flake only sees git-tracked files.**
+**The flake only sees git-tracked files.**
 
 The flake resolves to `git+file:///Users/julio/dotfiles?dir=nix`, so Nix copies the _git tree_, not
 the working directory. A brand-new file is invisible until it is staged:
@@ -195,23 +197,20 @@ error: Path 'nix/darwin/foo.nix' in the repository ... is not tracked by Git.
 Fix with `git add nix/darwin/foo.nix`. Modifications to already-tracked files are picked up without
 staging.
 
-**2. `.zshrc` is baked into the Nix store.**
-
-`home/programs/zsh.nix` does `initContent = builtins.readFile ../../../.zshrc`, so `~/.zshrc` is a
-read-only symlink into `/nix/store`. Editing `.zshrc` in this repo has no effect until
-`just switch`. To iterate quickly, test in a throwaway `ZDOTDIR`:
-
-```sh
-mkdir -p /tmp/zt && cp .zshrc /tmp/zt/.zshrc
-ZDOTDIR=/tmp/zt zsh -i
-```
-
 ______________________________________________________________________
 
 ## Zsh
 
-One `.zshrc` runs on every machine. It sets `$DOTFILES_PLATFORM` to `macos`, `wsl`, `synology` or
-`linux` and loads the matching `.zsh/zshrc_*`.
+One `.zshrc` runs on every machine. It sources the files in `.zsh/rc/` in order, and
+`70-platform.zsh` there sets `$DOTFILES_PLATFORM` to `macos`, `wsl`, `synology` or `linux` and loads
+the matching `.zsh/zshrc_*`.
+
+An edit to any of these files is live in the next shell. The `~/.zshrc` and `~/.zshenv` that
+home-manager writes only load the plugins and then source the files in `~/dotfiles`, so
+`just switch` is needed only for a change in `nix/home/programs/zsh.nix`.
+
+A function goes in `.zsh/functions/`, in a file with the same name that contains only the definition
+of that function. `30-functions.zsh` autoloads every file there.
 
 **There is no plugin manager anywhere.** zplug and Prezto are gone: zplug cloned itself over the
 network from inside `.zshrc` on first run, pinned nothing, and both have been unmaintained for
@@ -238,7 +237,7 @@ apt install zsh-autosuggestions zsh-syntax-highlighting
 | Prezto `editor` (vi keys)                                                     | `defaultKeymap = "viins"`                                      |
 | Prezto `completion`                                                           | `enableCompletion` + `zsh-completions`                         |
 | Prezto `fasd`                                                                 | zoxide                                                         |
-| Prezto `terminal` / `archive` / `utility`                                     | ~40 lines of plain zsh in `.zshrc`                             |
+| Prezto `terminal` / `archive` / `utility`                                     | ~40 lines of plain zsh in `.zsh/rc/`                           |
 | `djui/alias-tips`                                                             | `zsh-you-should-use`                                           |
 | `zdharma-continuum/history-search-multi-word`                                 | dropped; Atuin owns `Ctrl-R`                                   |
 | `hlissner/zsh-autopair`                                                       | same, from nixpkgs                                             |
@@ -249,8 +248,7 @@ apt install zsh-autosuggestions zsh-syntax-highlighting
 
 Startup went from **1.71 s** under zplug to **0.20 s** (`just bench-shell`).
 
-The remaining cost is mostly plugins. Four things keep it there, all in the Completions section of
-`.zshrc`:
+The remaining cost is mostly plugins. Four things keep it there, all in `.zsh/rc/`:
 
 | Change                                                                       | Saved   |
 | ---------------------------------------------------------------------------- | ------- |
@@ -340,9 +338,9 @@ just test-shell synology   # just one
 Each runs `scripts/shell-selftest.zsh` inside the image and asserts platform detection, the helper
 functions, plugin loading and the `PATH` fixes. The same matrix runs in CI.
 
-**`.zshrc` stays self-contained** so the non-Nix machines work with nothing but this repo cloned: it
-holds its own history, options, aliases and keybindings. The only thing Nix changes is _where
-plugins come from_, signalled by `DOTFILES_PLUGINS_FROM_NIX` (exported from `~/.zshenv` by
+**The shell config stays self-contained** so the non-Nix machines work with nothing but this repo
+cloned: it holds its own history, options, aliases and keybindings. The only thing Nix changes is
+_where plugins come from_, signalled by `DOTFILES_PLUGINS_FROM_NIX` (exported from `~/.zshenv` by
 home-manager).
 
 ______________________________________________________________________
@@ -450,8 +448,8 @@ cd ~/dotfiles && just hooks
 ```
 
 **macOS**: install Nix, then `just switch`. home-manager creates `~/.zshrc`, `~/.zshenv`, `~/.zsh`
-and the per-file `~/.config` links itself; do not link anything by hand. `.zshenv` is read into
-`programs.zsh.envExtra` there, the same way `.zshrc` is read into `initContent`.
+and the per-file `~/.config` links itself; do not link anything by hand. The `~/.zshrc` and
+`~/.zshenv` it writes source the files in this clone, so the clone must be at `~/dotfiles`.
 
 **Menu bar**: after the first `just switch`, open System Settings → Menu Bar and allow each app that
 shows a menu bar icon, such as Stats. This step stays manual. macOS 26 keeps the list as a nested

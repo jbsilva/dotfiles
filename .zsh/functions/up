@@ -1,0 +1,15 @@
+#!/usr/bin/env zsh
+# Jump back to a named parent directory, e.g. `up src`.
+function up() {
+  if (( $# == 0 )); then
+    cd ..
+    return
+  fi
+  local target="${PWD%/${1}/*}/${1}"
+  if [[ -d $target && $target != $PWD ]]; then
+    cd "$target"
+  else
+    print "up: no parent directory named '$1'" >&2
+    return 1
+  fi
+}

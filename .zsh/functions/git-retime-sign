@@ -1,3 +1,4 @@
+#!/usr/bin/env zsh
 # Re-date a range of commits to sequential timestamps and GPG-sign them.
 #   git-retime-sign <iso-base-date> <range|upstream|--root> [interval-seconds]
 #   --root also rewrites the initial commit.

@@ -31,9 +31,10 @@ ______________________________________________________________________
 and on nothing else. It puts Entware's `/opt/bin` ahead of DSM's older tools and adds
 `opkg`/`synosystemctl`/compose aliases.
 
-home-manager owns `~/.zshrc`, `~/.zshenv` and `~/.zprofile` here, all three symlinks into the store,
-and `~/.zsh`, which links into the repo and carries this file. On a DSM box that home-manager has
-not reached, clone the repo and link all four by hand. Nothing else is needed.
+home-manager owns `~/.zshrc`, `~/.zshenv` and `~/.zprofile` here, all three symlinks into the store.
+The first two source the files of the same name in the clone, and `~/.zsh` links into it and carries
+this file. On a DSM box that home-manager has not reached, clone the repo and link all four by hand.
+Nothing else is needed.
 
 > **`zsh compinit: insecure directories` on login.** Read the ACL before believing it:
 >
@@ -233,8 +234,8 @@ home-manager takes the plugins and oh-my-zsh from `flake.lock` and exports
 box. Read this section as the route for a DSM box with no Nix.
 
 Entware packages none of them, and [SynoCommunity]'s `zsh-static` is a lone binary. Clone them into
-the last entry of `_plug_dirs` in `.zshrc`. The upstream repository names already match the files
-the loader looks for, so no renaming:
+the last entry of `_plug_dirs` in `.zsh/rc/40-plugins.zsh`. The upstream repository names already
+match the files the loader looks for, so no renaming:
 
 ```sh
 mkdir -p ~/.local/share/zsh/plugins
@@ -560,10 +561,10 @@ for _shell in "$HOME/.nix-profile/bin/zsh" /usr/local/bin/zsh; do
 done
 ```
 
-> Build it from the repo root, not from `nix/`. `programs/zsh.nix` reads `.zshrc` and `.zshenv` from
+> Build it from the repo root, not from `nix/`. `programs/git.nix` reads `.gitignore-global` from
 > the repo root, which is above the flake directory, so a flake reference that copies only `nix/`
-> fails with `access to absolute path '/nix/store/.zshenv' is forbidden`. Inside the git clone the
-> whole repo is copied, so the path resolves.
+> fails with `access to absolute path '/nix/store/.gitignore-global' is forbidden`. Inside the git
+> clone the whole repo is copied, so the path resolves.
 
 ## Pushing from a box
 

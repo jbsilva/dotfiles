@@ -26,7 +26,7 @@
 
   // Hold a non-security release for 3 days before opening a PR. A compromised action or hook is
   // usually caught and yanked within days, and nothing in a dotfiles repo needs the newest possible
-  // pin. `renovate-check` in .zsh/renovate_check.zsh reports what this is currently holding back.
+  // pin. `renovate-check` in .zsh/functions/renovate-check reports what this is currently holding back.
   minimumReleaseAge: "3 days",
 
   // Security fixes open immediately, bypassing the weekly window and the hold above.

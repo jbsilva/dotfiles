@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+# Print the public IP address of this network.
+myip() {
+  local url
+  for url in https://ipinfo.io/ip https://ifconfig.me/ip https://icanhazip.com; do
+    curl --fail --silent --max-time 5 "$url" && return
+  done
+  print -u2 "myip: no service answered"
+  return 1
+}

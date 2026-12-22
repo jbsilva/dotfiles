@@ -129,10 +129,10 @@ id = "zsh-syntax"
 name = "zsh -n (parse check)"
 entry = "zsh -n"
 language = "system"
-types = ["zsh"]
-# .zsh/zshrc_macos and friends have neither an extension nor a shebang,
-# so identify tags them only as "text"; match them by path as well.
-files = '(\.zsh$|^\.zshrc$|^\.zsh/zshrc_)'
+types = ["text"]
+# By path: .zsh/zshrc_macos and friends have neither an extension nor a shebang,
+# so identify tags them only as "text".
+files = '(\.zsh$|^\.zshrc$|^\.zshenv$|^\.zsh/zshrc_|^\.zsh/functions/)'
 
 [[repos.hooks]]
 id = "stylua"

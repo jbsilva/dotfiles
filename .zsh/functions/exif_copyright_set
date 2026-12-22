@@ -1,0 +1,21 @@
+#!/usr/bin/env zsh
+# Writes the copyright that exif_copyright shows. The year is the current one, or YEAR from a
+# leading -y YEAR. A bare year is not accepted, because exif_sort makes folders with that name.
+exif_copyright_set() {
+  local name='Julio Batista Silva' year=$(date +%Y)
+  if [[ $1 == -y ]]; then
+    year=$2
+    if [[ $year != <1000-9999> ]]; then
+      print -u2 "exif_copyright_set: '$year' is not a year"
+      return 1
+    fi
+    shift 2
+  fi
+  exiftool -P -i '#recycle' -i '@eaDir' -i 'SYMLINKS' -i 'HIDDEN' \
+    -Artist="$name" \
+    -Copyright="Copyright (c) $year $name, All rights reserved" \
+    -XMP-dc:Rights="© $year $name, All rights reserved" \
+    -XMP-dc:Creator="$name" \
+    -XMP-xmpRights:Marked=True \
+    "$@"
+}

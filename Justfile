@@ -162,7 +162,7 @@ hooks:
 # on every machine, and `pants complete` is interactive -- run outside a Pants
 # project it prompts "Would you like to configure . as a Pants project?", which
 # would hang a shell start. Tools that generate cleanly and fast (uv, uvx, pixi)
-# are cached automatically instead; see the Completions section of .zshrc.
+# are cached automatically instead; see .zsh/rc/20-completion.zsh.
 #
 # pants must run from inside a Pants project, so point this at one:
 #   just completions ~/Dev/Hoppe/fleet-connect-serverless

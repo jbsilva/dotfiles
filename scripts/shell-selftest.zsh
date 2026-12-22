@@ -35,10 +35,20 @@ for fn in extract up addToPathStart addToPathEnd; do
   (( $+functions[$fn] )) && pass "$fn" || fail "$fn is not defined"
 done
 
-print -r -- "--- helper files in ~/.zsh were sourced ---"
-for fn in rotate_video getuti rm_empty_dirs py_server; do
-  (( $+functions[$fn] )) && pass "$fn" || fail "$fn is not defined"
+print -r -- "--- every file in ~/.zsh/functions autoloads ---"
+# +X loads the file without calling the function. A file whose name does not
+# match its function leaves the stub in place, or a body that defines another
+# function and does nothing on the first call.
+typeset fn_file fn_name
+typeset -a fn_bad=()
+for fn_file in ~/.zsh/functions/*(.); do
+  fn_name=${fn_file:t}
+  if (( ! $+functions[$fn_name] )) || ! autoload +X -Uz $fn_name 2>/dev/null \
+    || ! grep -qE "^(function )?${fn_name} *\\(\\)" $fn_file; then
+    fn_bad+=($fn_name)
+  fi
 done
+(( $#fn_bad == 0 )) && pass "all functions load" || fail "do not load: $fn_bad"
 
 print -r -- "--- zle widgets ---"
 (( $+widgets[edit-command-line] )) && pass "edit-command-line" \
@@ -51,13 +61,6 @@ print -r -- "--- optional plugins (skip = not installed on this image) ---"
   || skip "zsh-syntax-highlighting not installed"
 (( $+widgets[history-substring-search-up] )) && pass "history-substring-search" \
   || skip "zsh-history-substring-search not installed"
-
-print -r -- "--- no zplug anywhere ---"
-if (( $+functions[zplug] )) || [[ -n ${ZPLUG_HOME:-} ]]; then
-  fail "zplug is still being loaded"
-else
-  pass "zplug is gone"
-fi
 
 print -r -- "--- a fresh interactive shell starts silently ---"
 # Every check above asks "is this defined", which a shell that printed three

@@ -1,0 +1,10 @@
+#!/usr/bin/env zsh
+# Unmount all decrypted shares
+function unmount_all_shares()
+{
+    local SYNOSHARE=/usr/syno/sbin/synoshare
+    local SHARES
+    SHARES="$(sudo "${SYNOSHARE}" --enum DEC | sed '1,2d;:a;N;$!ba;s/\n/ /g')"
+    print "Unmounting ${SHARES}"
+    print -r -- ${SHARES} | xargs sudo "$SYNOSHARE" --enc_unmount
+}

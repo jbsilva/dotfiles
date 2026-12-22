@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+# Unmount Synology shares by name.
+function unmount_share()
+{
+    local SYNOSHARE=/usr/syno/sbin/synoshare
+    sudo "$SYNOSHARE" --enc_unmount "$@"
+}
