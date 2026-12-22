@@ -56,15 +56,14 @@ Entware's terminfo reaches the shell through `$TERMINFO_DIRS` in `.zshenv`, not 
 ncurses fixes its search path before `.zshrc` is read, so setting it at that point is already too
 late for the shell's own lookup. Without it zellij and nvim misrender over SSH.
 
-`.zshenv` names three directories: `~/.terminfo`, the Nix profile's, and Entware's. Rex replaced
-Ghostty and sends `xterm-256color`, which every host has, so none of them needs a terminal entry of
-its own. With Ghostty, which sends `xterm-ghostty`, a machine without Nix needs the entry copied in
-by hand, which takes no root and no `tic`:
+`.zshenv` names three directories: `~/.terminfo`, the Nix profile's, and Entware's. Rex sends
+`xterm-256color`, which every host has, so none of them needs a terminal entry of its own. For a
+terminal with its own `$TERM`, a machine without Nix needs the entry copied in by hand, which takes
+no root and no `tic`:
 
 ```sh
 ssh HOST mkdir -p .terminfo/x
-scp /Applications/Ghostty.app/Contents/Resources/terminfo/78/xterm-ghostty \
-    HOST:.terminfo/x/xterm-ghostty
+scp PATH/TO/terminfo/78/xterm-NAME HOST:.terminfo/x/    # 78 is the hex code of the x
 ```
 
 ## Zellij, and nesting
@@ -221,8 +220,7 @@ file DSM rewrites on upgrade.
 
 Then `opkg install terminfo`. That package and the base ones the installer pulls are the whole of
 Entware here: the shell and the CLI tools come from Nix. `ncurses` in `synology.nix` supplies `tic`
-and `infocmp`, so a terminfo entry DSM lacks can be compiled in place rather than copied in, and
-Ghostty's `ssh-terminfo` shell integration works on its own.
+and `infocmp`, so a terminfo entry DSM lacks can be compiled in place rather than copied in.
 
 On a DSM box with no Nix, add `zsh` and `ncurses-bin` as well. That zsh links against Entware's own
 ncurses instead of baking in a static one, which SynoCommunity's `zsh-static` does not.

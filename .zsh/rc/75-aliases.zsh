@@ -104,9 +104,8 @@ alias exif_copyright="exiftool -G1 -Artist -Copyright -IPTC:By-line -IPTC:Copyri
 ###############################################################################
 # Terminal images
 #
-# Ghostty replaced kitty, so `kitty +kitten icat` is gone, and Rex then replaced
-# Ghostty. timg/chafa pick the best image protocol the terminal speaks and fall
-# back to character art.
+# timg/chafa pick the best image protocol the terminal speaks and fall back to
+# character art.
 ###############################################################################
 if (( $+commands[timg] )); then
   alias icat='timg'

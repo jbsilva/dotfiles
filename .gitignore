@@ -57,10 +57,6 @@
 !/.config/gh/config.yml
 !/.config/gh/hosts.yml
 
-# Ghostty. Only the config: Ghostty keeps no state beside it, but a directory
-# link would still pick up anything a future version decides to write there.
-!/.config/ghostty/config
-
 # Zellij. Only config.kdl: layouts/ and themes/ beside it are not ours, and the
 # file itself is rewritten in place by zellij on a version upgrade, so an
 # upgrade shows up as a diff here.

@@ -102,8 +102,6 @@
   // Terminal
   // =============================
   // Allow using Ctrl+f and Ctrl+q in the terminal (for Vim)
-  // Ghostty was replaced by Rex.
-  // "terminal.external.osxExec": "ghostty",
   "terminal.external.osxExec": "Rex.app",
   "terminal.integrated.commandsToSkipShell": [
     "-workbench.action.terminal.focusFind",

@@ -3,7 +3,8 @@
 #
 # Read by every zsh, before .zshrc and before the terminal is set up. Keep it
 # small and side-effect free: scripts and cron shells run it too. On the Nix
-# machines the ~/.zshenv that home-manager writes sources it. See "New machine" in README.md.
+# machines the ~/.zshenv that home-manager writes sources it. See "New machine" in
+# README.md.
 ###############################################################################
 
 # terminfo search path.
@@ -12,14 +13,12 @@
 # while setting up the terminal, before .zshrc is read. A $TERM with no entry
 # costs the whole line editor, not just colours -- ZLE never starts, so there is
 # no backspace and no ^L. A terminal with its own $TERM over SSH is the usual way
-# to hit it. Ghostty, with xterm-ghostty, was that terminal until Rex replaced
-# it, and Rex sends xterm-256color, which every host has. For a terminal like
-# Ghostty, dropping the entry into ~/.terminfo on the far host fixes it without
-# root:
+# to hit it. Rex sends xterm-256color, which every host has. For a terminal that
+# does not, copying the entry into ~/.terminfo on the far host fixes it without
+# root ("78" is the hex code of the first letter, x, as macOS lays them out):
 #
 #   ssh HOST mkdir -p .terminfo/x
-#   scp /Applications/Ghostty.app/Contents/Resources/terminfo/78/xterm-ghostty \
-#       HOST:.terminfo/x/xterm-ghostty
+#   scp PATH/TO/terminfo/78/xterm-NAME HOST:.terminfo/x/
 #
 # ncurses is meant to search ~/.terminfo unasked, but --disable-home-terminfo
 # builds do not, and DSM's zsh-static is one. .zshrc still falls back to

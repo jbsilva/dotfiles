@@ -96,7 +96,7 @@ fi
 # Terminal Emulator
 #
 # Leave $TERM alone. Terminals set it themselves and ship matching terminfo
-# (ghostty -> xterm-ghostty, wezterm -> wezterm); overwriting it costs
+# (wezterm -> wezterm); overwriting it costs
 # truecolor and undercurl support.
 #
 # Read $TERM_PROGRAM directly when the terminal's identity is needed. Deriving a
