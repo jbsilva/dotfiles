@@ -78,6 +78,7 @@ function _gen_completion() {
 _gen_completion uv uv uv generate-shell-completion zsh
 _gen_completion uvx uvx uvx --generate-shell-completion zsh
 _gen_completion pixi pixi pixi completion --shell zsh
+_gen_completion pass-cli pass-cli pass-cli completions zsh
 
 unfunction _gen_completion
 unset _zcompcache

@@ -64,6 +64,11 @@
       url = "github:macos-fuse-t/homebrew-cask";
       flake = false;
     };
+    # Proton Pass CLI (pass-cli)
+    homebrew-protonpass = {
+      url = "github:protonpass/homebrew-tap";
+      flake = false;
+    };
 
     # A collection of `git-*` scripts, packaged in darwin/git-extra-commands.nix.
     #
@@ -102,6 +107,7 @@
       homebrew-frankea,
       homebrew-gromgit,
       homebrew-macos-fuse-t,
+      homebrew-protonpass,
       git-extra-commands,
       cbz2scribecolor,
       sops-nix,
@@ -117,6 +123,7 @@
         homebrewFrankea = homebrew-frankea;
         homebrewGromgit = homebrew-gromgit;
         homebrewMacosFuseT = homebrew-macos-fuse-t;
+        homebrewProtonpass = homebrew-protonpass;
         gitExtraCommandsSrc = git-extra-commands;
         cbz2scribecolorSrc = cbz2scribecolor;
       };

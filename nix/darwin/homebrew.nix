@@ -8,6 +8,7 @@
   homebrewFrankea,
   homebrewGromgit,
   homebrewMacosFuseT,
+  homebrewProtonpass,
   ...
 }:
 {
@@ -23,6 +24,7 @@
       "frankea/homebrew-whisky" = homebrewFrankea;
       "gromgit/homebrew-fuse" = homebrewGromgit;
       "macos-fuse-t/homebrew-cask" = homebrewMacosFuseT;
+      "protonpass/homebrew-tap" = homebrewProtonpass;
     };
     mutableTaps = false;
   };
@@ -163,6 +165,7 @@
       # -----------------------------------------------------------------------
       "gnupg" # OpenPGP signing and encryption
       "pinentry-mac" # native macOS passphrase prompt for GnuPG
+      "protonpass/tap/pass-cli" # Proton Pass items and secrets in the terminal; Proton builds and signs this binary
 
       # -----------------------------------------------------------------------
       # Shell integration

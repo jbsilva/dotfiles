@@ -181,6 +181,22 @@
         "type": "github"
       }
     },
+    "homebrew-protonpass": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797503575,
+        "narHash": "sha256-O06441abIB5GdICxq+erJjJ/nAHCvNnaQ2gVxibmT/w=",
+        "owner": "protonpass",
+        "repo": "homebrew-tap",
+        "rev": "847543f2786d65df298c1fd3fe307bc681835ca4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "protonpass",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -271,6 +287,7 @@
         "homebrew-gromgit": "homebrew-gromgit",
         "homebrew-macos-fuse-t": "homebrew-macos-fuse-t",
         "homebrew-nikitabobko": "homebrew-nikitabobko",
+        "homebrew-protonpass": "homebrew-protonpass",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nix-index-database": "nix-index-database",

@@ -133,8 +133,8 @@ is split three ways on purpose:
   `home/darwin-packages.nix` what only the Mac needs, and `darwin/packages.nix` the system-wide rest
   (GNU userland, a few apps).
 - **Homebrew** (`darwin/homebrew.nix`): GUI casks, and formulae that move faster than nixpkgs
-  (`yt-dlp`) or are macOS-specific (`pinentry-mac`). Taps are pinned as flake inputs and
-  `mutableTaps = false`, so `brew` cannot drift.
+  (`yt-dlp`), are macOS-specific (`pinentry-mac`) or come signed from the vendor's own tap
+  (`pass-cli`). Taps are pinned as flake inputs and `mutableTaps = false`, so `brew` cannot drift.
 - **home-manager** (`home/`): per-user config and tools, shared through `common.nix`, plus
   `activation/` scripts for things macOS offers no API for (default apps, removing login items).
 

@@ -19,6 +19,7 @@
     # Secrets & safety
     # -------------------------------------------------------------------------
     age # modern, small file encryption
+    # proton-pass-cli # via Homebrew: Proton's own tap has the binary Proton builds and signs
     sops # encrypted secrets in git, works with age
 
     # -------------------------------------------------------------------------
