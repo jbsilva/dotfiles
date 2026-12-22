@@ -37,6 +37,7 @@
     # Terminal
     # -------------------------------------------------------------------------
     ncurses # tic and infocmp
+    less # git and hunk page through it, and DSM has none
 
     # -------------------------------------------------------------------------
     # Remote access
