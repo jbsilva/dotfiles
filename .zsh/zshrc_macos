@@ -98,9 +98,3 @@ mosh-nix() {
   [[ -n "$ZELLIJ" ]] && server="env DOTFILES_ZELLIJ_HOST=1 $server"
   mosh --server="$server" "$@"
 }
-
-# Updates with Homebrew. Do a `sudo chown -R $(whoami):admin /usr/local` first.
-# compaudit | xargs chmod g-w
-# Use nix-darwin instead
-# alias brewup="brew update && brew upgrade && brew upgrade --cask && brew cleanup && brew doctor"
-# alias brewup_greedy="brew update && brew upgrade && brew upgrade --cask --greedy && brew cleanup && brew doctor"

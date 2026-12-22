@@ -87,6 +87,18 @@
 	# Prune stale remote branches
 	prune-all = !git remote | xargs -n 1 git remote prune
 
+	# The branch the remote calls its default, as origin/<name>. The three aliases
+	# below stop when it is not set, rather than guess a trunk.
+	default-branch = "!git symbolic-ref --quiet --short refs/remotes/origin/HEAD || { echo 'origin/HEAD is not set. Run: git remote set-head origin --auto' >&2; exit 1; }"
+
+	# Delete local branches: those whose remote branch is gone, and those merged
+	# into the default branch. `-d` keeps a branch with unmerged commits.
+	remove-untracked = "!git fetch --prune && git for-each-ref --format='%(refname:short) %(upstream:track)' refs/heads | while read -r b t; do if [ \"$t\" = '[gone]' ]; then git branch -d \"$b\"; fi; done"
+	remove-merged = "!f() { d=$(git default-branch) || return; git for-each-ref --format='%(refname:short)' --merged \"$d\" refs/heads | grep -vxE \"${d#origin/}|master|main|dev|develop|testing\" | while read -r b; do git branch -d \"$b\"; done; }; f"
+	# Delete the branches on origin that are merged into its default branch.
+	# </dev/null, or ssh swallows the rest of the list.
+	remove-remote-merged = "!f() { git fetch --prune origin && d=$(git default-branch) || return; git for-each-ref --format='%(refname:lstrip=3)' --merged \"$d\" refs/remotes/origin | grep -vxE \"HEAD|${d#origin/}|master|main|dev|develop|testing\" | while read -r b; do git push origin --delete \"$b\" </dev/null; done; }; f"
+
 	# Info about last commit
 	whois = "!sh -c 'git log -i -1 --pretty=\"format:%an <%ae>\n\" --author=\"$1\"' -"
 	whatis = show -s --pretty='tformat:%h (%s, %ad)' --date=short
