@@ -42,7 +42,7 @@ unset _zinitcache _zcachekeys
 # onto ~400 commands, and it matches prefixes internally rather than consulting
 # zsh's matcher-list, so those commands lose the case-insensitive, partial-word
 # and substring matching configured in the completion section above --
-# `ls linux/Compose<TAB>` stops finding XCompose. Prefix-only is the best it
+# `ls nix/home/pack<TAB>` stops finding darwin-packages.nix. Prefix-only is the best it
 # offers; CARAPACE_MATCH=CASE_INSENSITIVE recovers case but not substring.
 #
 # Almost everything worth completing already ships a zsh function (_ls, _git,

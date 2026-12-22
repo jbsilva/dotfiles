@@ -1,6 +1,6 @@
 # The programs that the `local` hooks in prek.toml call straight off $PATH.
 #
-# One list, read by the dev shell in flake.nix (CI, Arch, WSL) and by
+# One list, read by the dev shell in flake.nix (CI, WSL) and by
 # home/darwin-packages.nix, so every machine lints with the same builds.
 pkgs: with pkgs; [
   prek # runs the git hooks in prek.toml; drop-in pre-commit replacement in Rust

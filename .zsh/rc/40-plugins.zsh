@@ -7,8 +7,6 @@
 # system package manager and are sourced from wherever it put them.
 #
 # Install them with the native package manager:
-#   Arch      pacman -S zsh-autosuggestions zsh-syntax-highlighting \
-#                       zsh-history-substring-search zsh-completions
 #   Debian    apt install zsh-autosuggestions zsh-syntax-highlighting
 #   Synology  Entware packages neither one. Clone them into
 #             ~/.local/share/zsh/plugins, which _plug_dirs below searches.
@@ -30,7 +28,7 @@ if [[ -z $DOTFILES_PLUGINS_FROM_NIX ]]; then
     return 1
   }
 
-  # Prefixes to search, covering Arch, Debian/Ubuntu, Homebrew (Intel and Apple
+  # Prefixes to search, covering Debian/Ubuntu, Homebrew (Intel and Apple
   # Silicon), Entware on Synology, and a manual ~/.local install.
   _plug_dirs=(
     /usr/share/zsh/plugins

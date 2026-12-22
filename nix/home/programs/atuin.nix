@@ -11,7 +11,7 @@
   # `atuin init zsh` ahead of initContent, and .zshrc binds Ctrl-R further
   # down, so .zshrc would silently win and Atuin's search would never appear.
   # The init lives in .zshrc instead, after the keybindings, which also means
-  # the Arch and WSL machines get Atuin as soon as the binary is on PATH.
+  # a machine without Nix gets Atuin as soon as the binary is on PATH.
   #
   # Sync points at the server in the atuin stack of the nas-containers
   # repository, not at the hosted atuin.sh. History is a record of every command

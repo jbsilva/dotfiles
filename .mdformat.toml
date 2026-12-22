@@ -5,7 +5,7 @@
 # No `exclude` here on purpose: mdformat only supports it on Python 3.13+, and
 # the hook environment prek builds in CI is older, so it aborts with
 # "'exclude' patterns are only available on Python 3.13+". Excluding paths is
-# the top-level `exclude` in prek.toml, which already covers
-# linux/XCompose and never hands those files to the hook.
+# the top-level `exclude` in prek.toml, which never hands
+# those files to the hook.
 number = true
 wrap = 100

@@ -9,8 +9,7 @@
 # upstream. bd writes .beads/ and rewrites it on upgrade.
 exclude = '''
 (?x)^(
-    linux/XCompose/.*
-  | \.zsh/completions/.*
+    \.zsh/completions/.*
   | windows/.*
   | \.beads/.*
 )$

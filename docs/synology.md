@@ -522,7 +522,7 @@ hand.
 Git is configured by `programs/git.nix` too, which writes `~/.config/git/config`. Delete any
 `~/.gitconfig` or `~/.gitconfig-global` symlink into this repo on first activation. Git reads both
 of those after `~/.config/git/config`, so a link to a per-platform file wins over the module, and
-`linux/gitconfig` names a libsecret helper that DSM does not have. The module branches on
+`wsl/gitconfig` names a Windows helper that DSM does not have. The module branches on
 `stdenv.isDarwin`: macOS keeps `osxkeychain`, and everything else gets git's `cache` helper, which
 holds the token in memory rather than writing it to disk.
 

@@ -26,8 +26,6 @@ Linux)
   else
     export DOTFILES_PLATFORM=linux
   fi
-  # The generic Linux file loads on every Linux, including WSL and DSM.
-  [[ -f "$HOME/.zsh/zshrc_linux" ]] && source "$HOME/.zsh/zshrc_linux"
   ;;
 *)
   export DOTFILES_PLATFORM=unknown

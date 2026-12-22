@@ -1,5 +1,5 @@
-# The base git config of a machine without Nix. The gitconfig in linux/, wsl/ and
-# windows/ includes it and adds the credential helper of that platform.
+# The base git config of a machine without Nix. The gitconfig in wsl/ and windows/
+# includes it and adds the credential helper of that platform.
 #
 # The paths are absolute, so the clone has to be at ~/dotfiles.
 [core]

@@ -1,7 +1,6 @@
 # Synology DSM only (RS2423+, DSM 7.x)
 #
-# Sourced from .zshrc when /etc/synoinfo.conf exists. Loaded *before*
-# zshrc_linux, which also runs on this box.
+# Sourced from .zshrc when /etc/synoinfo.conf exists.
 #
 # Packages come from three places, in the order this file puts them on $PATH:
 #   Nix            home-manager, ~/.nix-profile        the CLI tools

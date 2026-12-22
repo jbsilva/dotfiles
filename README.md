@@ -1,6 +1,6 @@
 # dotfiles
 
-Personal configuration for macOS (nix-darwin + Homebrew), Arch Linux, WSL and two Synology boxes.
+Personal configuration for macOS (nix-darwin + Homebrew), WSL and two Synology boxes.
 
 ```
 just            # list every task
@@ -72,7 +72,7 @@ that is specific to one platform lives in that platform's directory and is deplo
 | `.zsh/rc/`                               | The shell config, one file per subject, sourced in the order of their numbers                |
 | `.zsh/functions/`                        | One function per file, autoloaded on first use                                               |
 | `.zsh/completions/`                      | Completion files on `$fpath`                                                                 |
-| `.zsh/zshrc_{macos,linux,wsl,synology}`  | Per-platform sections, loaded by `.zsh/rc/70-platform.zsh`                                   |
+| `.zsh/zshrc_{macos,wsl,synology}`        | Per-platform sections, loaded by `.zsh/rc/70-platform.zsh`                                   |
 | `.config/`                               | Linked file-by-file into `~/.config` (see above). Cross-platform only                        |
 | `.config/nvim/`                          | Neovim: lazy.nvim + native LSP                                                               |
 | `.gitconfig-global`, `.gitignore-global` | The base git config a machine with no Nix includes                                           |
@@ -80,26 +80,18 @@ that is specific to one platform lives in that platform's directory and is deplo
 
 ### Per platform
 
-| Path       | What it is                                                                                                                                                                                                                |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `nix/`     | The flake. `darwin/` is **macOS** (the MacBook, main machine): system, Homebrew and packages, applied with `just switch`. `home/` is home-manager, for every machine                                                      |
-| `linux/`   | **Arch.** `boot/`, `xorg.conf.d/`, `Xsetup` (sddm), `bin/`, `XCompose/` (vendored from [kragen/xcompose]), `xbindkeysrc`, `gitconfig`, and `config/` for the XDG files that are Linux-only (KDE autostart, `user-dirs.*`) |
-| `wsl/`     | **Ubuntu 26.04 under WSL** on the work machine. `zshenv`, `gitconfig`                                                                                                                                                     |
-| `windows/` | Windows Terminal settings, `gitconfig`                                                                                                                                                                                    |
-| `scripts/` | Cross-platform helpers and the container-based shell tests                                                                                                                                                                |
-| `secrets/` | sops-encrypted values, decrypted at activation. See [secrets/README.md](secrets/README.md)                                                                                                                                |
-| `docs/`    | Runbooks for a machine rather than for this repo: [Synology](docs/synology.md), [WireGuard on it](docs/synology-wireguard.md)                                                                                             |
+| Path       | What it is                                                                                                                                                           |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `nix/`     | The flake. `darwin/` is **macOS** (the MacBook, main machine): system, Homebrew and packages, applied with `just switch`. `home/` is home-manager, for every machine |
+| `wsl/`     | **Ubuntu 26.04 under WSL** on the work machine. `zshenv`, `gitconfig`                                                                                                |
+| `windows/` | Windows Terminal settings, `gitconfig`                                                                                                                               |
+| `scripts/` | Cross-platform helpers and the container-based shell tests                                                                                                           |
+| `secrets/` | sops-encrypted values, decrypted at activation. See [secrets/README.md](secrets/README.md)                                                                           |
+| `docs/`    | Runbooks for a machine rather than for this repo: [Synology](docs/synology.md), [WireGuard on it](docs/synology-wireguard.md)                                        |
 
 The Synology boxes (RS2423+ and DS1522+, DSM 7.x) have no directory of their own. Their shell half
 is `.zsh/zshrc_synology`. Their packages are `nix/home/synology.nix`, plus `nas.nix` or `bkp.nix`
 for what one box needs alone. Everything else about them is in [docs/synology.md](docs/synology.md).
-
-Arch and WSL share `nix/home/linux.nix`, and `wsl.nix` adds the Windows side. They keep their
-`linux/` and `wsl/` directories for the files Nix does not place: X11, the bootloader, KDE
-autostart.
-
-> Linux-only XDG files live in `linux/config/`, **not** `.config/`, which holds what more than one
-> platform uses. Symlink `linux/config/*` individually on Linux.
 
 ### Repo infrastructure
 
@@ -127,9 +119,8 @@ actively maintained Just extension, and it downloads nothing: it uses the `just`
 binaries from `nix/home/`.
 
 > Every machine reads `git/config`. Where home-manager runs, `nix/home/programs/git.nix` generates
-> `~/.config/git/config`, which includes it. The `linux/`, `wsl/` and `windows/` `gitconfig` files
-> are for the machines without Nix, and each one includes `.gitconfig-global`, which includes it
-> too.
+> `~/.config/git/config`, which includes it. The `wsl/` and `windows/` `gitconfig` files are for the
+> machines without Nix, and each one includes `.gitconfig-global`, which includes it too.
 
 ______________________________________________________________________
 
@@ -204,7 +195,7 @@ ______________________________________________________________________
 
 One `.zshrc` runs on every machine. It sources the files in `.zsh/rc/` in order, and
 `70-platform.zsh` there sets `$DOTFILES_PLATFORM` to `macos`, `wsl`, `synology` or `linux` and loads
-the matching `.zsh/zshrc_*`.
+the matching `.zsh/zshrc_*`. Plain `linux` has no file of its own.
 
 An edit to any of these files is live in the next shell. The `~/.zshrc` and `~/.zshenv` that
 home-manager writes only load the plugins and then source the files in `~/dotfiles`, so
@@ -218,15 +209,13 @@ network from inside `.zshrc` on first run, pinned nothing, and both have been un
 years.
 
 - Wherever home-manager runs, plugins are **Nix packages** declared in `nix/home/programs/zsh.nix`
-  and sourced straight out of `/nix/store`. That is macOS, the Synology, Arch and WSL. `~/.zshenv`
-  exports `DOTFILES_PLUGINS_FROM_NIX=1` and `.zshrc` skips its own search.
+  and sourced straight out of `/nix/store`. That is macOS, the Synology and WSL. `~/.zshenv` exports
+  `DOTFILES_PLUGINS_FROM_NIX=1` and `.zshrc` skips its own search.
 - On a machine with no Nix, `.zshrc` sources whatever the **system package manager** installed,
   searching the usual prefixes (`/usr/share`, `/opt/share` for Entware, Homebrew, `~/.local/share`).
   Anything missing is skipped, so a box with no plugins at all still gets a working shell.
 
 ```sh
-# Arch
-pacman -S zsh-autosuggestions zsh-syntax-highlighting zsh-history-substring-search
 # Debian / Ubuntu / WSL
 apt install zsh-autosuggestions zsh-syntax-highlighting
 # Synology: no package exists for any of them, see docs/synology.md
@@ -317,9 +306,9 @@ over SSH, zellij nesting, which of `scp` and `rsync` reaches which path, single-
 mount, and mosh. That is a runbook for one machine rather than a description of this repo, so it
 lives beside the other one.
 
-**Arch (desktop) and Ubuntu 26.04 under WSL (work)**: both take the standalone home-manager profile
-in `nix/home/linux.nix`, so `~/.zshrc`, `~/.zshenv` and the `~/.config` links are written rather
-than symlinked by hand. See [New machine](#new-machine).
+**Ubuntu 26.04 under WSL (work)**: takes the standalone home-manager profile in `nix/home/wsl.nix`,
+so `~/.zshrc`, `~/.zshenv` and the `~/.config` links are written rather than symlinked by hand. See
+[New machine](#new-machine).
 
 `.zsh/zshrc_wsl` is the WSL-only half. It sets `BROWSER=wslview`, maps `pbcopy`/`pbpaste` onto
 `clip.exe`/PowerShell so scripts stay portable, and strips the inherited Windows `PATH` entries that
@@ -436,9 +425,9 @@ just test-shell     # WSL/Synology/bare-Linux containers (needs docker)
 CI runs `prek run --all-files` rather than a step per tool, so the hooks and CI cannot drift apart.
 
 The linters that the hooks take from `$PATH` are listed once, in `nix/lint-tools.nix`. The MacBook
-has them installed. On Arch and WSL, `.envrc` loads the same list as a dev shell through direnv,
-after one `direnv allow`. CI runs the hooks inside that dev shell, so the versions come from
-`flake.lock` on every machine. Without direnv, `nix develop ./nix` opens it by hand.
+has them installed. On WSL, `.envrc` loads the same list as a dev shell through direnv, after one
+`direnv allow`. CI runs the hooks inside that dev shell, so the versions come from `flake.lock` on
+every machine. Without direnv, `nix develop ./nix` opens it by hand.
 
 > `typos` sets `ignore-hidden = false`. It skips hidden paths by default, which in a dotfiles repo
 > means skipping `.zshrc`, `.zsh/` and `.config/`, which is nearly everything.
@@ -471,28 +460,28 @@ belongs in this repository.
 read it until an age key exists. Nothing else depends on that, and the flake evaluates without it.
 See [secrets/README.md](secrets/README.md).
 
-**Arch, WSL and the Synology**: install Nix, then apply the standalone home-manager profile for that
-host. It writes `~/.zshrc`, `~/.zshenv`, `~/.zsh` and the `~/.config` links, exactly as on macOS:
+**WSL and the Synology**: install Nix, then apply the standalone home-manager profile for that host.
+It writes `~/.zshrc`, `~/.zshenv`, `~/.zsh` and the `~/.config` links, exactly as on macOS:
 
 ```sh
-nix run home-manager -- switch --flake ~/dotfiles/nix#julio@arch   # or @wsl
+nix run home-manager -- switch --flake ~/dotfiles/nix#julio@wsl
 just nas-switch                                                          # the RS2423+
 just nas-switch bkp                                                      # the DS1522+
 ```
 
-Every profile imports `nix/home/common.nix`. Arch and WSL add `linux.nix`, with `wsl.nix` on top for
-WSL, and the Synology boxes add `synology.nix`, because DSM needs shims that nothing else does. All
-of them read the same `.zshrc` and the same `git/config` as the MacBook. That is the point of the
-profile: one alias list and one `.zshrc`, rather than a copy per machine that nothing keeps in step.
+Every profile imports `nix/home/common.nix`. WSL adds `wsl.nix`, and the Synology boxes add
+`synology.nix`, because DSM needs shims that nothing else does. All of them read the same `.zshrc`
+and the same `git/config` as the MacBook. That is the point of the profile: one alias list and one
+`.zshrc`, rather than a copy per machine that nothing keeps in step.
 
-**A machine with no Nix at all**: link the shell paths and point git at the matching per-platform
-config. `.gitconfig-global` and `.gitignore-global` exist for this case.
+**A machine with no Nix at all**: link the shell paths and point git at the base config.
+`.gitconfig-global` and `.gitignore-global` exist for this case.
 
 ```sh
 ln -s ~/dotfiles/.zshenv ~/.zshenv
 ln -s ~/dotfiles/.zshrc ~/.zshrc
 ln -s ~/dotfiles/.zsh   ~/.zsh
-ln -s ~/dotfiles/linux/gitconfig ~/.gitconfig    # or wsl/gitconfig
+ln -s ~/dotfiles/.gitconfig-global ~/.gitconfig    # wsl/gitconfig under WSL
 ```
 
 > Do **not** `ln -s ~/dotfiles/.config ~/.config`, for the reason the
@@ -501,6 +490,5 @@ ln -s ~/dotfiles/linux/gitconfig ~/.gitconfig    # or wsl/gitconfig
 
 [atuin]: https://atuin.sh
 [gitleaks]: https://github.com/gitleaks/gitleaks
-[kragen/xcompose]: https://github.com/kragen/xcompose
 [prek]: https://github.com/j178/prek
 [renovate]: https://docs.renovatebot.com

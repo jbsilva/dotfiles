@@ -3,8 +3,8 @@
 #
 # Replaces the completion menu with an fzf picker. It sits on top of zsh's own
 # completers, so everything above still applies -- the candidate list is built
-# by zsh with the matcher-list, fzf only chooses among it. `ls linux/Compose`
-# still finds XCompose.
+# by zsh with the matcher-list, fzf only chooses among it. `ls nix/home/pack`
+# still finds darwin-packages.nix.
 #
 # Sourced here, at file scope, which is what upstream documents. It must land
 # after compinit and before zsh-syntax-highlighting.

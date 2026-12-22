@@ -44,7 +44,7 @@
   // downloads its own binary from GitHub releases, which would be a different
   // version from the nix-managed 2.5.2, and hardcoding
   // /run/current-system/sw/bin/stylua would only be right on the nix-darwin
-  // hosts -- this repo is checked out on Arch and WSL too. If VS Code is
+  // hosts -- this repo is checked out on WSL too. If VS Code is
   // launched from Finder and does not inherit the shell PATH, set
   // stylua.styluaPath on that machine instead.
   //

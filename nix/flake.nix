@@ -135,7 +135,7 @@
           modules = [ module ];
         };
 
-      # The machines that work on this repo: the MacBook, and Arch, WSL and CI.
+      # The machines that work on this repo: the MacBook, and WSL and CI.
       forEachSystem = nixpkgs.lib.genAttrs [
         "aarch64-darwin"
         "x86_64-linux"
@@ -176,9 +176,7 @@
         "julio@nas" = mkHome ./home/nas.nix;
         "julio@bkp" = mkHome ./home/bkp.nix;
 
-        # Arch on the desktop, and Ubuntu under WSL on the work machine. Both are
-        # ordinary x86_64 Linux with Nix installed; wsl.nix imports linux.nix.
-        "julio@arch" = mkHome ./home/linux.nix;
+        # Ubuntu under WSL on the work machine: ordinary x86_64 Linux with Nix.
         "julio@wsl" = mkHome ./home/wsl.nix;
       };
     };

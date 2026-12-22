@@ -1,7 +1,6 @@
 # WSL only (Ubuntu 26.04 on the work machine)
 #
-# Sourced from .zshrc when $WSL_DISTRO_NAME is set. Loaded *before* zshrc_linux,
-# which also runs here.
+# Sourced from .zshrc when $WSL_DISTRO_NAME is set.
 if [[ -z $WSL_DISTRO_NAME ]] && ! grep -qi microsoft /proc/sys/kernel/osrelease 2>/dev/null; then
   return 1
 fi

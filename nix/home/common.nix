@@ -1,6 +1,6 @@
 ###############################################################################
-# The base of every home-manager profile: the MacBook, Arch, WSL and both
-# Synology boxes.
+# The base of every home-manager profile: the MacBook, WSL and both Synology
+# boxes.
 #
 # A tool that more than one machine needs goes here, once. A tool that one
 # machine needs goes in that machine's file. The programs/ modules install

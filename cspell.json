@@ -29,7 +29,6 @@
   "ignorePaths": [
     ".git/**",
     ".cspell/**",
-    "linux/XCompose/**",
     ".zsh/completions/**",
     "windows/**",
     "secrets/*.yaml",
