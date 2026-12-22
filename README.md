@@ -18,7 +18,7 @@ home-manager, in `nix/home/`:
 ```
 ~/.config/nvim                    -> ~/dotfiles/.config/nvim
 ~/.config/Code/User/settings.json -> ~/dotfiles/.config/Code/User/settings.json
-~/.config/gh/hosts.yml            -> ~/dotfiles/.config/gh/hosts.yml
+~/.config/gh/config.yml           -> ~/dotfiles/.config/gh/config.yml
 ...
 ~/.zsh                            -> ~/dotfiles/.zsh          (a whole dir)
 ```
@@ -28,13 +28,14 @@ runtime state **inside the git repo**: VM images, caches and session state, and 
 turn up on macOS. Per-file links keep the repo to what is actually tracked.
 
 The links use home-manager's `mkOutOfStoreSymlink`, not the usual `home.file.source`, because these
-files have to stay **writable and live**: VS Code rewrites `settings.json`, `gh` rewrites
-`hosts.yml`, lazy.nvim writes `lazy-lock.json`. A normal `home.file` would point at a read-only
-`/nix/store` path, and editing a config would need a rebuild to take effect.
+files have to stay **writable and live**: VS Code rewrites `settings.json` and lazy.nvim writes
+`lazy-lock.json`. A normal `home.file` would point at a read-only `/nix/store` path, and editing a
+config would need a rebuild to take effect.
 
 **Granularity rule:** link a whole directory only when it is entirely ours (`nvim`). Where an
-application keeps its own state alongside our config (VS Code's `globalStorage/`, `gh`'s
-`state.yml`), link the individual files so that state stays out of the repo.
+application keeps its own state alongside our config (VS Code's `globalStorage/`, `gh`'s `state.yml`
+and `hosts.yml`), link the individual files so that state stays out of the repo. `gh` writes a token
+into `hosts.yml` when it finds no keyring, and this repository is public.
 
 To track a new config file:
 

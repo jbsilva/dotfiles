@@ -25,11 +25,10 @@
   # Granularity rule: link a whole directory only when it is entirely ours
   # (nvim). Where an application keeps its own state alongside our config, link
   # the individual files: VS Code has globalStorage/ and History/ in Code/, and
-  # gh writes state.yml.
+  # gh writes state.yml and hosts.yml.
   xdg.configFile = {
     "Code/User/settings.json".source = link ".config/Code/User/settings.json";
     "Code/User/keybindings.json".source = link ".config/Code/User/keybindings.json";
     "gh/config.yml".source = link ".config/gh/config.yml";
-    "gh/hosts.yml".source = link ".config/gh/hosts.yml";
   };
 }
