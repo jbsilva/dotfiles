@@ -43,7 +43,7 @@ fi
 ###############################################################################
 # FZF - Command-line fuzzy finder
 #
-# fzf is declared in nix/darwin/packages.nix. Since fzf 0.48 the shell
+# fzf is declared in nix/home/common.nix. Since fzf 0.48 the shell
 # integration (Ctrl-T files, Ctrl-R history, Alt-C cd, ** completion) is emitted
 # by `fzf --zsh`, so no install script or generated ~/.fzf.zsh is needed.
 ###############################################################################
@@ -1283,7 +1283,7 @@ fi
 #   mise use --global node@lts      # then ~/.config/nvm can go
 #
 # Commented out while `mise ls` is empty: node comes from nodejs_24 in
-# packages.nix, so activating mise buys nothing and costs 20 ms of every
+# darwin-packages.nix, so activating mise buys nothing and costs 20 ms of every
 # interactive shell. Uncomment it once mise has a toolchain to manage, and route
 # it through `_cached_init` in the Completions section at the same time.
 #

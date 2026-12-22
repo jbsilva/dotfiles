@@ -31,9 +31,9 @@ ______________________________________________________________________
 and on nothing else. It puts Entware's `/opt/bin` ahead of DSM's older tools and adds
 `opkg`/`synosystemctl`/compose aliases.
 
-home-manager owns `~/.zshrc`, `~/.zshenv` and `~/.zprofile` here, all three symlinks into the store.
-`~/.zsh` is the one link into the repo, and it is what carries this file. On a DSM box that
-home-manager has not reached, clone the repo and link all four by hand. Nothing else is needed.
+home-manager owns `~/.zshrc`, `~/.zshenv` and `~/.zprofile` here, all three symlinks into the store,
+and `~/.zsh`, which links into the repo and carries this file. On a DSM box that home-manager has
+not reached, clone the repo and link all four by hand. Nothing else is needed.
 
 > **`zsh compinit: insecure directories` on login.** Read the ACL before believing it:
 >
@@ -455,16 +455,13 @@ is `BKP`. The recipes below read the hostname on the box and build that profile.
 only says which box to reach, and no alias can put one box's profile on the other. A box renamed in
 DSM needs its profile renamed too.
 
-It imports `programs/zsh.nix` unchanged, so the NAS gets the same generated `~/.zshrc` as macOS and
-with it `$DOTFILES_PLUGINS_FROM_NIX`. The zsh plugins and oh-my-zsh come from `flake.lock` rather
-than from checkouts in `$HOME`, and `home.packages` supplies the CLI tools. `git.nix`, `atuin.nix`,
-`direnv.nix` and `zellij.nix` are imported the same way, so those four are configured there exactly
-as they are on the MacBook.
+`synology.nix` imports `common.nix`, the base that every machine shares, so the shell, git, atuin,
+direnv and zellij are configured there exactly as they are on the MacBook. The zsh plugins and
+oh-my-zsh come from `flake.lock` rather than from checkouts in `$HOME`.
 
-`xdg.nix` is not imported, and `synology.nix` links nothing out of the repo itself. The `~/.config`
-entries on the box are the ones its program modules write, and the `pass-git-helper` mapping. Neovim
-is the gap that follows from that: `.config/nvim` reaches macOS through `xdg.nix` and reaches Arch
-and WSL through `linux.nix`, so `nvim` here is the packaged binary with no config at all.
+`programs/neovim.nix` is not imported, so `nvim` here is the packaged binary with no config at all.
+`.config/nvim` compiles treesitter parsers and lets Mason install servers through npm, and DSM has
+neither a C compiler nor Node.
 
 Apply it with the `nas-*` recipes, which work from either end:
 
@@ -520,13 +517,8 @@ Delete the links rather than backing them up, since the repo copies are what the
 rm ~/.zshrc ~/.zshenv    # first activation only
 ```
 
-home-manager writes no `~/.zsh`, and the generated `~/.zshrc` sources `~/.zsh/zshrc_synology` by
-that path, so the link is yours to make. Without it activation still reports success and the shell
-still starts, and then every DSM-specific alias is missing:
-
-```sh
-ln -sfn ~/dotfiles/.zsh ~/.zsh
-```
+`~/.zsh` needs no such step. `common.nix` writes it with `force`, which replaces a link made by
+hand.
 
 Git is configured by `programs/git.nix` too, which writes `~/.config/git/config`. Delete any
 `~/.gitconfig` or `~/.gitconfig-global` symlink into this repo on first activation. Git reads both
@@ -659,9 +651,9 @@ and a lost key loses the synced history whatever the disks still hold.
 
 ## Mosh on the NAS
 
-`packages.nix` installs the client on the MacBook and `synology.nix` installs the server on the NAS,
-so `just switch` and `just nas-switch` cover both halves. The client still has to be told where the
-server is:
+`darwin-packages.nix` installs the client on the MacBook and `synology.nix` installs the server on
+the NAS, so `just switch` and `just nas-switch` cover both halves. The client still has to be told
+where the server is:
 
 ```sh
 mosh-nix nas                                          # function in .zsh/zshrc_macos

@@ -64,7 +64,7 @@
     //     tool's PR self-contained and named after the tool, so it is obvious when a hook has moved
     //     ahead of the binary `just lint` actually runs. ---
     {
-      description: "typos: hook rev, twinned with the typos package in packages.nix",
+      description: "typos: hook rev, twinned with the typos package in darwin-packages.nix",
       matchPackageNames: ["crate-ci/typos"],
       groupName: "typos",
     },
@@ -74,7 +74,7 @@
       groupName: "zizmor",
     },
     {
-      description: "actionlint: hook rev, twinned with the actionlint package in packages.nix",
+      description: "actionlint: hook rev, twinned with the actionlint package in darwin-packages.nix",
       matchPackageNames: ["rhysd/actionlint"],
       groupName: "actionlint",
     },

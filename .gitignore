@@ -3,7 +3,7 @@
 #
 # ~/.config is a real directory. Only the files listed below are linked back
 # into it from this repo, one by one, by
-# nix/home/xdg.nix.
+# nix/home/darwin.nix and the modules it imports.
 #
 # Never make ~/.config a single symlink to this repo's .config/. Every
 # application then writes its runtime state inside the repo, VM images and all,

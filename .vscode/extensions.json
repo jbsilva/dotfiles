@@ -8,7 +8,7 @@
   //
   // It is also the safe one: MIT, mirrored on OpenVSX, no extensionDependencies
   // and no binary downloading -- it shells out to `just` and `just-lsp` from
-  // $PATH, both of which are installed by nix/darwin/packages.nix.
+  // $PATH, both of which are installed by nix/home/.
   // JohnnyMorganz.stylua formats Lua on save from .stylua.toml, which lua_ls
   // cannot read -- see the Lua.format.enable note in settings.json. Without it
   // installed, .lua files simply are not formatted on save; the pre-commit

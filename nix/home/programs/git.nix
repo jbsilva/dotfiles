@@ -1,4 +1,5 @@
 {
+  dotfiles,
   config,
   lib,
   pkgs,
@@ -18,9 +19,9 @@
   # and pager.show to delta, and those beat core.pager, so programs.git below
   # overrides exactly those three with mkForce.
   #
-  # Both packages come from packages.nix. Complementary to Fork, not competing
-  # with it: Fork is for browsing history and staging, these are for the
-  # terminal.
+  # hunk comes from common.nix, delta from the module below. Complementary to
+  # Fork, not competing with it: Fork is for browsing history and staging, these
+  # are for the terminal.
   ###########################################################################
   programs.delta = {
     enable = true;
@@ -182,7 +183,7 @@
     # last so a repository under ~/Dev/Hoppe can override anything above it.
     #########################################################################
     includes = [
-      { path = "${config.home.homeDirectory}/dotfiles/git/aliases"; }
+      { path = "${dotfiles}/git/aliases"; }
       {
         # Equivalent to: [includeIf "gitdir:~/Dev/Hoppe/**"]
         condition = "gitdir:${config.home.homeDirectory}/Dev/Hoppe/**";

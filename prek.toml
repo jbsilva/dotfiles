@@ -80,7 +80,7 @@ files = '(\.github/(workflows/.*|dependabot\.ya?ml))|(action\.ya?ml)$'
 # renovate.json5 is what keeps the two blocks of pins above current, so a typo
 # in it fails open: Renovate logs the error server-side and stops opening PRs,
 # with nothing visible in the repo. The upstream hook rather than a `local` one
-# because renovate's nix closure is 1.8 GiB, far too much for packages.nix and
+# because renovate's nix closure is 1.8 GiB, far too much for the package list and
 # the CI lint shell; this pulls just the validator through node.
 [[repos]]
 repo = "https://github.com/renovatebot/pre-commit-hooks"
@@ -88,7 +88,7 @@ rev = "44.93.5"
 hooks = [{ id = "renovate-config-validator", args = ["--strict"] }]
 
 # Nix. These are `local` because they are already installed by
-# nix/darwin/packages.nix, so there is nothing to fetch.
+# nix/home/darwin-packages.nix, so there is nothing to fetch.
 [[repos]]
 repo = "local"
 

@@ -10,48 +10,21 @@
 # activates the profile named after its own hostname; see `nas-switch` in the
 # Justfile.
 #
-# programs/zsh.nix is imported unchanged. Nix path literals resolve relative to
-# the file they appear in, so its `../../../.zshrc` reaches the repo root
-# from here as well. The NAS gets the same generated ~/.zshrc as macOS,
-# including $DOTFILES_PLUGINS_FROM_NIX, so .zshrc takes its plugins from here
-# rather than searching the system for them.
+# common.nix brings the same shell, git, atuin and tools as every other machine,
+# and the plugins come from flake.lock rather than from a search of the system.
 ###############################################################################
 { lib, pkgs, ... }:
 {
-  imports = [
-    ./programs/zsh.nix
-    ./programs/git.nix
-    ./programs/atuin.nix
-    ./programs/direnv.nix
-    ./programs/zellij.nix
-  ];
+  imports = [ ./common.nix ];
 
-  home.username = "julio";
   home.homeDirectory = "/var/services/homes/julio";
-  home.stateVersion = "26.11";
 
   # zshrc_synology puts the Nix profile ahead of Entware and SynoCommunity, and
   # behind ~/bin, so anything here outranks a packaged copy of the same name.
   home.packages = with pkgs; [
     # -------------------------------------------------------------------------
-    # Shell
-    # -------------------------------------------------------------------------
-    ack # Perl-based grep-alike
-    atuin # shell history in SQLite, behind Ctrl-R
-    bat # cat with syntax highlighting and paging
-    eza # ls with git status, tree mode and icons
-    fd # far friendlier and faster `find`
-    fzf # fuzzy finder; .zshrc feeds it fd and previews with bat
-    just # task runner; the Synology recipes in ../../../Justfile run here
-    ripgrep # fast grep
-    starship # prompt; .zshrc initialises it, as on the other machines
-    zoxide # directory jumper, behind `z`
-
-    # -------------------------------------------------------------------------
     # Git
     # -------------------------------------------------------------------------
-    git # programs/git.nix configures it; this provides the binary
-    delta # syntax-highlighted git diffs
     difftastic # diffs by syntax tree rather than by line
     # DSM ships gpg but no pinentry, and gpg routes every use of a secret key
     # through the agent, so without one a key cannot even be imported. The
@@ -61,23 +34,15 @@
     pass # the password store that holds the push tokens
 
     # -------------------------------------------------------------------------
-    # Editing and terminal
+    # Terminal
     # -------------------------------------------------------------------------
-    # Ghostty was replaced by Rex, which sends xterm-256color. ncurses carries
-    # share/terminfo/g/ghostty as well, so this one needs lib.hiPrio to win the
-    # collision. Only this one has x/xterm-ghostty, which is what Ghostty sends.
-    # (lib.hiPrio ghostty.terminfo) # xterm-ghostty
     ncurses # tic and infocmp
-    # Runs on its defaults here: xdg.nix is what links .config/nvim into the
-    # repo, and this profile does not import it.
-    neovim
-    zellij # multiplexer; .zshrc auto-attaches to it on SSH
 
     # -------------------------------------------------------------------------
     # Remote access
     # -------------------------------------------------------------------------
-    # The server half of the mosh in the MacBook's packages.nix. mosh starts it
-    # over SSH as a plain command, and DSM gives that shell
+    # The server half of the mosh in darwin-packages.nix. mosh starts it over SSH
+    # as a plain command, and DSM gives that shell
     # /usr/bin:/bin:/usr/sbin:/sbin only, so the client has to be told where it
     # is: `mosh --server='~/.nix-profile/bin/mosh-server' nas`. See the README.
     #
@@ -98,34 +63,11 @@
     socat # netcat with more socket types
 
     # -------------------------------------------------------------------------
-    # Storage and transfer
+    # Storage and files
     # -------------------------------------------------------------------------
-    rclone # syncs to and from cloud storage
-    restic # deduplicating backups
     pv # throughput meter for a pipe
     progress # reports how far a running cp, tar or dd has got
-
-    # -------------------------------------------------------------------------
-    # Files and archives
-    # -------------------------------------------------------------------------
     convmv # converts filenames between encodings
-    p7zip # 7z archives
-    renameutils # qmv and friends: bulk rename inside $EDITOR
-
-    # -------------------------------------------------------------------------
-    # Languages
-    # -------------------------------------------------------------------------
-    uv # Python packages, projects and interpreters
-
-    # -------------------------------------------------------------------------
-    # Media
-    # -------------------------------------------------------------------------
-    exiftool # reads and writes media metadata
-
-    # -------------------------------------------------------------------------
-    # Data
-    # -------------------------------------------------------------------------
-    jq # JSON processor
   ];
 
   # DSM has glibc but not its ldd, and neither Entware nor SynoCommunity puts

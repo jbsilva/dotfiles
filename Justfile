@@ -3,7 +3,7 @@
 #   just            list every recipe
 #   just switch     apply the nix-darwin configuration
 #
-# `just` is declared in nix/darwin/packages.nix.
+# `just` is declared in nix/home/common.nix.
 
 # The nix-darwin configuration in flake.nix is named after this host.
 host := "M4"
@@ -228,7 +228,7 @@ profile-shell *ARGS:
 #
 # Each recipe below serves both sides. On the NAS it does the work; anywhere
 # else it drives the box over SSH. `just` reaches the NAS through
-# nix/home/synology.nix.
+# nix/home/common.nix.
 #
 # The test is /usr/syno, DSM's own tree, rather than the platform: WSL is
 # x86_64-linux as well, so a `[linux]` attribute would send it down the local

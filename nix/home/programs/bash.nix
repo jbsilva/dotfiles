@@ -8,7 +8,7 @@
   # boxes drop you into, and macOS still ships bash 3.2.57 from 2007 (Apple
   # froze it at the last GPLv2 release), which has none of the niceties.
   #
-  # `bash` from nixpkgs is in packages.nix, so /run/current-system/sw/bin/bash
+  # `bash` from nixpkgs is in ../../darwin/packages.nix, so /run/current-system/sw/bin/bash
   # is 5.x and comes first on $PATH. /bin/bash stays untouched.
   ###########################################################################
   programs.bash = {
@@ -81,8 +81,7 @@
       # .zshrc, which bash never reads, so without this bash had no prompt, no
       # `z`, and no Ctrl-R/Ctrl-T bindings.
       #
-      # Guarded on presence rather than hardcoded store paths: starship comes
-      # from Homebrew here, zoxide and fzf from nixpkgs.
+      # Guarded on presence, as in .zshrc.
       ''
         if command -v starship >/dev/null 2>&1; then
           eval "$(starship init bash)"

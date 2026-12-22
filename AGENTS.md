@@ -22,8 +22,8 @@ until `.gitignore` has a `!` line for it. `git add` refuses it outright. The ful
 "How `~/.config` is wired" in the README. `git check-ignore -v <path>` explains any ignored path.
 
 **`~/.config/nvim` is a whole-directory symlink into this repo,** so Neovim config edits are live
-with no rebuild. Most other `.config` paths are linked file by file, and adding one needs an
-`xdg.nix` entry as well as the `.gitignore` line.
+with no rebuild. Most other `.config` paths are linked file by file, and adding one needs a `link`
+entry in `nix/home/` as well as the `.gitignore` line.
 
 **`lazy-lock.json` changes come from `:Lazy` commands, never from starting Neovim.** lazy.nvim calls
 `Lock.update()` from exactly three places in `lazy/manage/init.lua`: install, update and clean. So
