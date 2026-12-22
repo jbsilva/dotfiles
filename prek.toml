@@ -6,12 +6,13 @@
 
 # Paths excluded everywhere: vendored trees and generated files. They are not
 # ours to reformat, and rewriting them would produce enormous diffs against
-# upstream.
+# upstream. bd writes .beads/ and rewrites it on upgrade.
 exclude = '''
 (?x)^(
     linux/XCompose/.*
   | \.zsh/completions/.*
   | windows/.*
+  | \.beads/.*
 )$
 '''
 

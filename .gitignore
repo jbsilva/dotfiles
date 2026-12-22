@@ -120,3 +120,12 @@ id_ed25519*
 
 # AI tooling
 /.github/instructions/codacy.instructions.md
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+# bd rewrites this export after each change. Issues sync through refs/dolt/data.
+.beads/issues.jsonl

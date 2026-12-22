@@ -52,7 +52,7 @@ A git hook runs [gitleaks] on staged changes as a second line of defence, since 
 bypasses `.gitignore`. Enable it once per clone:
 
 ```sh
-just hooks      # prek install
+just hooks      # git config core.hooksPath .beads/hooks
 ```
 
 ______________________________________________________________________
@@ -101,9 +101,10 @@ directories for the files Nix does not place: X11, the bootloader, KDE autostart
 
 ### Repo infrastructure
 
-`Justfile` (task runner), `prek.toml` (git hooks, run by [prek]), `scripts/`, `.github/workflows/`
-(CI), `renovate.json5`, `.sops.yaml` (which key `secrets/` is encrypted to), and the tool configs:
-`typos.toml`, `statix.toml`, `.gitleaks.toml`, `.mdformat.toml`, `.stylua.toml`, `cspell.json`.
+`Justfile` (task runner), `prek.toml` (git hooks, run by [prek]), `.beads/` (issue tracker, and the
+hooks that start prek), `scripts/`, `.github/workflows/` (CI), `renovate.json5`, `.sops.yaml` (which
+key `secrets/` is encrypted to), and the tool configs: `typos.toml`, `statix.toml`,
+`.gitleaks.toml`, `.mdformat.toml`, `.stylua.toml`, `cspell.json`.
 
 `docs/` takes what is too long for this file: setups that live on a machine rather than in this
 repo, where the value is the commands and the traps. The compose stacks on the NAS are their own
@@ -412,7 +413,7 @@ Formatting and linting run as git hooks, managed by [prek]. It is a drop-in
 alive. The config is `prek.toml`, prek's native TOML format.
 
 ```sh
-just hooks          # install the hooks (once per clone)
+just hooks          # enable the hooks (once per clone)
 just lint           # run every hook over the whole repo
 just fmt            # same thing; the formatters rewrite in place
 just check          # lint + check-flake + scan

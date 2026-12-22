@@ -151,11 +151,10 @@ fmt: lint
 
 # Install the git hooks (run once per clone)
 hooks:
-    # prek installs into .git/hooks/, which git ignores if core.hooksPath is
-    # set to anything else.
-    -git config --unset core.hooksPath
-    prek install
-    @echo "prek hooks installed"
+    # .beads/hooks/pre-commit runs bd's own step, if bd is installed, and then
+    # prek. `prek install` writes to .git/hooks, which core.hooksPath bypasses.
+    git config core.hooksPath .beads/hooks
+    @echo "git hooks enabled: .beads/hooks"
 
 # Refresh the completion dumps committed in .zsh/completions/
 #

@@ -6,8 +6,12 @@ wired and what lives where; this file is the part that is easy to get wrong.
 ## Working here
 
 - `just lint` runs every hook over the whole repo. The same hooks run on commit, through
-  [prek](https://github.com/j178/prek) rather than the Python `pre-commit`; `just hooks` installs
-  them.
+  [prek](https://github.com/j178/prek) rather than the Python `pre-commit`; `just hooks` enables
+  them. Git runs them from `.beads/hooks/`.
+- Track work with [beads](https://github.com/gastownhall/beads), not with TODO lists: `bd ready`,
+  `bd show <id>`, `bd update <id> --claim`, `bd close <id>`. `bd prime` prints the full workflow.
+  Issues live in a local database. `bd dolt push` publishes them to this public repository, so run
+  it only when asked.
 - The formatters gate commits, they are not advisory: stylua, nixfmt, mdformat, shellcheck. Match
   the style of the file you are in and they stay quiet.
 
