@@ -414,7 +414,7 @@ just hooks          # enable the hooks (once per clone)
 just lint           # run every hook over the whole repo
 just fmt            # same thing; the formatters rewrite in place
 just check          # lint + check-flake + scan
-just check-flake    # nix flake check (too slow for a per-file hook)
+just check-flake    # evaluate the MacBook and the Linux profiles (too slow for a per-file hook)
 just scan           # gitleaks over all history (the hook only sees staged changes)
 just bench-shell    # hyperfine 'zsh -i -c exit'
 just test-shell     # WSL/Synology/bare-Linux containers (needs docker)

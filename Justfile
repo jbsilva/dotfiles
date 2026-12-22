@@ -114,12 +114,14 @@ check: lint check-flake scan
 lint:
     prek run --all-files
 
-# Evaluate the whole darwin configuration. Not a prek hook: it is far slower
-# than the rest and only makes sense on the flake as a whole, not per file.
+# Evaluate every machine. Not a prek hook: it is far slower than the rest and
+# only makes sense on the flake as a whole, not per file. `nix flake check`
+# skips homeConfigurations, so the Linux profiles need the second command.
 
-# Evaluate the whole darwin configuration (slow; not a prek hook)
+# Evaluate the MacBook and the Linux profiles (slow; not a prek hook)
 check-flake:
     nix flake check {{ flake }}
+    nix eval --json {{ flake }}#homeConfigurations --apply 'builtins.mapAttrs (_: home: home.activationPackage.drvPath)'
 
 # -c is explicit: gitleaks does not reliably auto-discover .gitleaks.toml in
 # `git` mode, and without it the known false positives come back.

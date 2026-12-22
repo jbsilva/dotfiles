@@ -105,7 +105,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   # ---------------------------------------------------------------------------
-  # Nix. Evaluated on arm64 macOS because the flake is aarch64-darwin only.
+  # Nix. Evaluates the MacBook and the four Linux profiles without building any.
   # ---------------------------------------------------------------------------
   nix:
     name: Nix
@@ -132,6 +132,13 @@ jobs:
         run: |
           nix eval --raw \
             ./nix#darwinConfigurations.M4.system.drvPath
+
+      - name: Evaluate the Linux home-manager profiles
+        # Evaluation does not depend on the platform, so this needs no Linux
+        # runner. `nix flake check` skips homeConfigurations.
+        run: |
+          nix eval --json ./nix#homeConfigurations \
+            --apply 'builtins.mapAttrs (_: home: home.activationPackage.drvPath)'
 
   # ---------------------------------------------------------------------------
   # The shell config on the platforms this MacBook cannot be: WSL, Synology
