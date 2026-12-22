@@ -106,10 +106,12 @@ jobs:
 
   # ---------------------------------------------------------------------------
   # Nix. Evaluates the MacBook and the three Linux profiles without building any.
+  # Evaluation gives the same result on every platform, so the MacBook needs no
+  # macOS runner. GitHub often has none free, and then fails the job unstarted.
   # ---------------------------------------------------------------------------
   nix:
     name: Nix
-    runs-on: macos-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -124,8 +126,8 @@ jobs:
       # evaluates the configuration, it never builds a derivation, so there is
       # nothing to fetch from a cache.
 
-      # statix/deadnix/nixfmt run in the lint job via prek; this job only does
-      # what needs an aarch64-darwin runner.
+      # statix/deadnix/nixfmt run in the lint job via prek; this job only
+      # evaluates.
       - name: Evaluate the darwin configuration
         # Full evaluation without building: catches option typos, bad module
         # arguments and broken imports in seconds instead of pulling the world.
@@ -134,8 +136,7 @@ jobs:
             ./nix#darwinConfigurations.M4.system.drvPath
 
       - name: Evaluate the Linux home-manager profiles
-        # Evaluation does not depend on the platform, so this needs no Linux
-        # runner. `nix flake check` skips homeConfigurations.
+        # `nix flake check` skips homeConfigurations.
         run: |
           nix eval --json ./nix#homeConfigurations \
             --apply 'builtins.mapAttrs (_: home: home.activationPackage.drvPath)'
