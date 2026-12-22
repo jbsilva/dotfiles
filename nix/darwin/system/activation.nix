@@ -72,11 +72,6 @@
     # unbounded deletion to disable a known set of agents. Add the label above
     # instead when a new one turns up; `launchctl list | grep adobe` names it.
 
-    # Kill lingering Adobe processes (system context)
-    pkill -if 'AdobeGC' 2>/dev/null || true
-    pkill -if 'AdobeIPCBroker' 2>/dev/null || true
-    pkill -if 'CCXProcess' 2>/dev/null || true
-    pkill -if 'AGMService' 2>/dev/null || true
     echo "Adobe Creative Cloud system components processed."
 
     echo "Disabling system-level Microsoft OneDrive daemons..."

@@ -1,5 +1,7 @@
 { ... }:
 {
+  # `launchctl bootout` stops what launchd started. A OneDrive opened by hand
+  # keeps running, so a switch never interrupts a sync.
   home.activation.disableOneDrive = ''
     echo "Disabling OneDrive background agents..."
     LABELS="com.microsoft.OneDrive com.microsoft.OneDriveUpdater com.microsoft.OneDriveStandaloneUpdater com.microsoft.OneDrive.FinderSync com.microsoft.OneDriveLauncher"
@@ -34,10 +36,6 @@
       /usr/bin/defaults write "$domain" AutoStart -bool false 2>/dev/null || true
     done
 
-    pkill -if 'OneDriveStandaloneUpdater' 2>/dev/null || true
-    pkill -if 'OneDriveUpdater' 2>/dev/null || true
-    pkill -if 'OneDrive' 2>/dev/null || true
-    pkill -if 'SyncReporter' 2>/dev/null || true
     echo "OneDrive agents disabled (they can still be launched manually)"
   '';
 }
