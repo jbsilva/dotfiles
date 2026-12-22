@@ -16,7 +16,7 @@
     ./security.nix
     ./secrets.nix
     ./system/meta.nix
-    ./system/activation.nix
+    ./system/activation
     ./system/defaults.nix
     ./home-manager.nix
   ];
